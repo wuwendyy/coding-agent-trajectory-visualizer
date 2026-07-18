@@ -125,14 +125,20 @@ select {
     appearance: none;
     -webkit-appearance: none;
     border: 1px solid var(--border);
+    border-inline-start-width: 1px;
+    border-inline-start-style: solid;
+    border-inline-start-color: var(--border);
     border-radius: 8px;
     background-color: var(--bg-card);
+    background-clip: padding-box;
     color: var(--fg-primary);
     padding: 3px 26px 3px 8px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a6adc8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 8px center;
     background-size: 10px 6px;
+    outline: none;
+    box-shadow: none;
 }
 
 body.vscode-light select {
@@ -141,8 +147,9 @@ body.vscode-light select {
 
 select:focus,
 select:focus-visible {
-    outline: 1.5px solid color-mix(in srgb, var(--blue) 75%, transparent);
-    outline-offset: 1px;
+    border-color: color-mix(in srgb, var(--blue) 72%, var(--border));
+    outline: none;
+    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--blue) 48%, transparent);
 }
 
 select option {
@@ -239,6 +246,15 @@ body.vscode-light ::selection {
     margin: 0 0 18px;
     border-bottom: 1px solid var(--border);
     scrollbar-width: thin;
+}
+
+/* API Capture has exactly three local destinations. Keep them in the layout
+   (wrapping only on narrow screens) instead of turning the tab row into a
+   second horizontal scroller. */
+#tab-capture > .capture-subnav {
+    flex-wrap: wrap;
+    overflow: visible;
+    scrollbar-width: none;
 }
 
 .capture-subtab {
@@ -688,7 +704,8 @@ body.vscode-light .stat-value {
 .copy-btn {
     position: absolute;
     top: 6px;
-    right: 6px;
+    /* Stay clear of the vertical scrollbar owned by the content element. */
+    right: 22px;
     padding: 3px 8px;
     font-size: 0.75em;
     background: var(--bg-card);
@@ -700,6 +717,10 @@ body.vscode-light .stat-value {
     transition: opacity 0.15s;
     z-index: 1;
     font-family: inherit;
+    max-width: calc(100% - 44px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .copyable:hover .copy-btn,
@@ -759,7 +780,7 @@ body.vscode-light .stat-value {
 }
 
 .fullscreen-reader-source.has-copy-control > .fullscreen-reader-trigger {
-    right: 54px;
+    right: 72px;
 }
 
 .fullscreen-reader-trigger:hover,
@@ -905,6 +926,7 @@ body.fullscreen-reader-open {
 
 .fullscreen-reader-content .vg-prompt-full,
 .fullscreen-reader-content .capture-page-body,
+.fullscreen-reader-content .capture-kv-value,
 .fullscreen-reader-content .tool-schema-content,
 .fullscreen-reader-content .tool-result-json-viewer,
 .fullscreen-reader-content .sp-prompt-block-content,
@@ -914,6 +936,7 @@ body.fullscreen-reader-open {
 .fullscreen-reader-content .file-history-full-content,
 .fullscreen-reader-content .md-preview,
 .fullscreen-reader-content .mem-content,
+.fullscreen-reader-content .harness-json-field-content,
 .fullscreen-reader-content .harness-source-preview,
 .fullscreen-reader-content .compaction-context-view,
 .fullscreen-reader-content .compaction-summary-text {
@@ -1621,6 +1644,35 @@ body.vscode-light .search-scope-btn.active {
     margin: 0;
 }
 
+.capture-pager-note,
+.capture-count-note {
+    min-width: min(100%, 320px);
+    flex: 1 1 420px;
+    color: var(--fg-secondary);
+    font-size: 0.76em;
+    line-height: 1.45;
+}
+
+.capture-pager-note code,
+.capture-count-note code {
+    color: var(--fg-primary);
+}
+
+.capture-count-note {
+    margin: 0 0 8px;
+    padding: 7px 9px;
+    border: 1px solid var(--block-border);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--bg-raised) 78%, transparent);
+}
+
+.capture-item-controls {
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: 6px;
+    margin-left: auto;
+}
+
 .capture-reader-open {
     display: inline-flex;
     height: 26px;
@@ -1663,10 +1715,7 @@ body.vscode-light .search-scope-btn.active {
 }
 
 .capture-page-body {
-    max-height: 560px;
-    overflow: auto;
-    padding-right: 3px;
-    scrollbar-width: thin;
+    overflow: visible;
 }
 
 .capture-page-nav {
@@ -1675,9 +1724,10 @@ body.vscode-light .search-scope-btn.active {
     align-items: center;
     justify-content: center;
     min-height: 30px;
-    margin-top: 8px;
-    padding-top: 8px;
+    margin: 0 0 9px;
+    padding: 8px 0;
     border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
 .capture-page-nav > .capture-page-range {
@@ -1698,7 +1748,7 @@ body.vscode-light .search-scope-btn.active {
 }
 
 .capture-page-range-single {
-    margin-top: 5px;
+    margin: 0 0 8px;
 }
 
 .capture-raw-page {
@@ -1707,12 +1757,87 @@ body.vscode-light .search-scope-btn.active {
     white-space: pre-wrap;
 }
 
-.capture-raw-item {
+.capture-raw-item,
+.capture-item-card {
     margin: 0 0 9px;
     padding: 8px;
     border: 1px solid var(--block-border);
     border-radius: 7px;
     background: var(--bg-raised);
+}
+
+.capture-item-card-head {
+    display: flex;
+    min-height: 30px;
+    align-items: center;
+    gap: 8px;
+    margin: -2px 0 7px;
+}
+
+.capture-item-card-head .block-size { margin-left: auto; }
+
+.capture-kv-list {
+    display: grid;
+    gap: 5px;
+}
+
+.capture-kv {
+    min-width: 0;
+    overflow: clip;
+    border: 1px solid color-mix(in srgb, var(--block-border) 82%, var(--code-bg));
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--bg-secondary) 82%, var(--code-bg));
+}
+
+.capture-kv-summary {
+    display: flex;
+    min-width: 0;
+    min-height: 34px;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.capture-kv-summary::-webkit-details-marker { display: none; }
+.capture-kv[open] > .capture-kv-summary { border-bottom: 1px solid var(--block-border); }
+.capture-kv[open] > .capture-kv-summary .api-section-chevron { transform: rotate(90deg); }
+
+.capture-kv-key {
+    min-width: 0;
+    color: var(--fg-primary);
+    font-family: var(--vscode-editor-font-family, 'Consolas', monospace);
+    font-size: 0.8em;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.capture-kv-summary .block-size { margin-left: auto; }
+.capture-kv-summary .capture-reader-open { margin-left: 0; }
+
+.capture-kv-body {
+    min-width: 0;
+    padding: 8px;
+    background: color-mix(in srgb, var(--code-bg) 88%, var(--bg-secondary));
+}
+
+.capture-kv-value {
+    max-height: min(42vh, 340px);
+    overflow: auto;
+    padding: 1px;
+    scrollbar-width: thin;
+}
+
+.capture-raw-message {
+    margin: 0 0 8px;
+}
+
+.capture-raw-message > .capture-kv-body {
+    max-height: min(54vh, 460px);
+    overflow: auto;
+    padding-right: 14px;
+    scrollbar-width: thin;
 }
 
 .capture-item-head {
@@ -1743,7 +1868,9 @@ body.vscode-light .search-scope-btn.active {
 }
 
 .capture-content-blocks {
-    margin: -2px 0 10px 16px;
+    display: grid;
+    gap: 6px;
+    margin: 9px 0 2px 12px;
     padding-left: 9px;
     border-left: 2px solid color-mix(in srgb, var(--button-active) 35%, var(--border));
 }
@@ -1759,6 +1886,10 @@ body.vscode-light .search-scope-btn.active {
     .capture-item-head { flex-wrap: wrap; }
     .capture-item-head .block-size { margin-left: 0; }
     .capture-item-head .capture-reader-open { margin-left: auto; }
+    .capture-item-controls { width: 100%; margin-left: 0; }
+    .capture-kv-summary { flex-wrap: wrap; }
+    .capture-kv-summary .block-size { margin-left: 0; }
+    .capture-kv-summary .capture-reader-open { margin-left: auto; }
 }
 
 .tool-input-rows {
@@ -1962,6 +2093,12 @@ body.vscode-light .tool-input-key {
     color: var(--fg-secondary);
     font-size: 0.76em;
     font-weight: 700;
+}
+
+.tool-schema-content .tool-input-panel[data-tool-input-panel="raw"] .code-block {
+    max-height: min(42vh, 360px);
+    padding-right: 68px;
+    scrollbar-width: thin;
 }
 
 .api-call-block {
@@ -2399,6 +2536,17 @@ body:not(.vscode-light) .tool-breakdown .tool-bar {
 
 .sp-version-body.collapsed {
     display: none;
+}
+
+.sp-prompt-block-content {
+    max-height: min(42vh, 360px);
+    overflow: auto;
+    padding-right: 68px;
+    scrollbar-width: thin;
+}
+
+.sp-version-body .collapsible-header .capture-reader-open {
+    margin-left: auto;
 }
 
 .sp-diff-panel {
@@ -3349,14 +3497,14 @@ button.harness-card { cursor: pointer; }
 }
 
 .harness-inline-search {
-    flex: 0 1 280px;
-    min-width: 190px;
+    flex: 0 1 224px;
+    min-width: 0;
     margin: 0 0 4px;
 }
 
 .harness-inline-search .search-input {
-    width: min(240px, 100%);
-    min-width: 150px;
+    width: min(184px, 100%);
+    min-width: 128px;
 }
 
 .harness-inline-search .control-btn {
@@ -3551,6 +3699,10 @@ button.harness-card { cursor: pointer; }
 .harness-library-panel .paged-list {
     max-height: none;
     overflow: visible;
+}
+
+.fullscreen-reader-content .harness-json-field-content {
+    padding-right: 0;
 }
 
 .harness-library-panel .harness-path-group {
@@ -3963,6 +4115,113 @@ body.vscode-light .hook-scope {
 .harness-source-preview {
     max-height: min(68vh, 820px);
     overflow: auto;
+}
+
+/* Hook JSON previews stay compact even when one config contains dozens of
+   definitions. Top-level keys are individually expandable, and each value owns
+   its own reader-sized scroll area instead of making the whole panel grow. */
+.harness-json-viewer .tool-input-viewer {
+    padding: 6px 8px 8px;
+}
+
+.harness-json-viewer .tool-input-toolbar {
+    margin-bottom: 6px;
+}
+
+.harness-json-controls {
+    margin-left: auto;
+}
+
+.harness-json-formatted {
+    display: grid;
+    gap: 5px;
+}
+
+.harness-json-field {
+    overflow: clip;
+    border: 1px solid color-mix(in srgb, var(--block-border) 82%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--bg-secondary) 74%, transparent);
+}
+
+.harness-json-field-summary {
+    display: flex;
+    min-height: 32px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.harness-json-field-summary::-webkit-details-marker { display: none; }
+
+.harness-json-field-summary .arrow {
+    width: 12px;
+    flex: 0 0 12px;
+    color: var(--fg-secondary);
+    font-size: 0.68rem;
+    transition: transform 120ms ease;
+}
+
+.harness-json-field[open] > .harness-json-field-summary .arrow { transform: rotate(90deg); }
+
+.harness-json-field-key {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--tool-accent);
+    font-family: var(--vscode-editor-font-family, 'Consolas', monospace);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.harness-json-field-summary .block-size {
+    margin-left: auto;
+    font-size: 0.7rem;
+}
+
+.harness-json-field-body {
+    position: relative;
+    padding: 0 7px 7px;
+    border-top: 1px solid color-mix(in srgb, var(--block-border) 72%, transparent);
+}
+
+.harness-json-field-content {
+    max-height: min(40vh, 320px);
+    overflow: auto;
+    padding: 7px 66px 7px 1px;
+    scrollbar-width: thin;
+}
+
+.harness-json-viewer .tool-input-rows {
+    gap: 4px 6px;
+}
+
+.harness-json-viewer .tool-input-key,
+.harness-json-viewer .tool-input-value {
+    padding: 3px 6px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+}
+
+.harness-json-viewer .tool-input-list,
+.harness-json-viewer .tool-input-nested {
+    gap: 4px;
+}
+
+.harness-json-viewer .tool-input-list-row + .tool-input-list-row {
+    padding-top: 4px;
+}
+
+.harness-json-viewer .harness-source-preview {
+    max-height: min(42vh, 360px);
+    box-sizing: border-box;
+    overflow: auto;
+    padding-right: 72px;
+    scrollbar-width: thin;
 }
 
 .harness-preview-meta {
@@ -4527,6 +4786,7 @@ body.vscode-light .vg-scope .vg-seg { text-shadow: 0 1px 1px rgba(0, 0, 0, 0.24)
 .vg-scope .vg-c-verify { background: var(--vg-verify); }
 .vg-scope .vg-c-neutral { background: var(--vg-neutral); }
 .vg-scope .vg-c-user { background: var(--vg-explore); }
+.vg-scope .vg-c-context { background: var(--vg-verify); }
 .vg-scope .vg-c-reply { background: var(--vg-implement); }
 .vg-scope .vg-c-think { background: var(--vg-verify); }
 .vg-scope .vg-c-tool { background: var(--vg-tool-fill); }
@@ -4818,13 +5078,13 @@ body.vscode-light .vg-scope .vg-rframe { border-color: color-mix(in srgb, var(--
 .vg-scope .vg-tick.vg-mini-compact { position: relative; overflow: visible; }
 .vg-scope .vg-tick.vg-mini-compact::after { content: ''; position: absolute; right: 0; bottom: -4px; left: 0; height: 3px; border-radius: 1px; background: var(--vg-tool-fill); }
 
-/* Both mode: overlaid bars in one slot. Blue = steps, green = context added;
+/* Both mode: overlaid bars in one slot. Blue = steps, purple = context added;
    the taller bar is painted behind so the shorter one stays readable, and a
    white dashed top edge marks where each bar ends inside the overlap. */
 .vg-scope .vg-tick.vg-dual { position: relative; background: transparent !important; }
 .vg-scope .vg-dual i { position: absolute; right: 0; bottom: 0; left: 0; border-top: 1px dashed rgb(255 255 255 / 90%); border-radius: 2px 2px 0 0; }
 .vg-scope .vg-dual .vg-dual-steps { background: var(--vg-explore); }
-.vg-scope .vg-dual .vg-dual-ctx { background: var(--vg-implement); }
+.vg-scope .vg-dual .vg-dual-ctx { background: var(--vg-verify); }
 .vg-scope .vg-dual .vg-dual-back { z-index: 1; }
 .vg-scope .vg-dual .vg-dual-front { z-index: 2; }
 /* Equal values would otherwise cover each other completely. Split only their
@@ -5018,11 +5278,13 @@ body.vscode-light #tab-replay .rp-play { color: #fff; }
     .stat-table { width:100%; border-collapse:collapse; font-size:0.9em; }
     .stat-table th, .stat-table td { text-align:right; padding:6px 10px; border-bottom:1px solid var(--border); }
     .stat-table th:first-child, .stat-table td:first-child { text-align:left; }
-    .stat-table th { color:var(--fg-secondary); font-weight:600; font-size:0.82em; letter-spacing:0.4px; cursor:pointer; user-select:none; }
-    .stat-table th:hover { color:var(--fg-primary); }
-    .stat-table th[data-sortable]::after { content:" \2303\2304"; color:var(--fg-secondary); font-size:0.9em; letter-spacing:-0.18em; opacity:0.58; }
-    .stat-table th[data-sort-dir="desc"]::after { content:" \2304"; letter-spacing:normal; opacity:1; }
-    .stat-table th[data-sort-dir="asc"]::after { content:" \2303"; letter-spacing:normal; opacity:1; }
+    .stat-table th { color:var(--fg-secondary); font-weight:600; font-size:0.82em; letter-spacing:0.4px; cursor:default; user-select:none; }
+    .stat-table th[data-sortable] { cursor:pointer; }
+    .stat-sort-label { display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; }
+    .stat-sort-chevron { display:none; width:10px; height:10px; flex:0 0 10px; color:var(--fg-secondary); transition:transform 100ms ease; }
+    .stat-table th[data-sort-dir] .stat-sort-chevron { display:inline-flex; }
+    .stat-table th[data-sort-dir="desc"] .stat-sort-chevron { transform:rotate(180deg); }
+    .stat-sort-chevron svg { display:block; width:10px; height:10px; }
 
     /* Hour histogram */
     .hour-chart { display:flex; align-items:flex-end; gap:3px; height:110px; padding:8px 0 0; }
@@ -5854,13 +6116,30 @@ renderCloud(DATA.words.prompts);
         if (compact) return parseFloat(compact[1]) * (compact[2] === 'M' ? 1e6 : compact[2] === 'K' ? 1e3 : 1);
         return null;
     }
-    document.querySelectorAll('.stat-table th').forEach(function (cell) {
-        cell.title = 'Sort by this column';
-        cell.setAttribute('data-sortable', '1');
-        cell.setAttribute('aria-sort', 'none');
+    document.querySelectorAll('.stat-table').forEach(function (table) {
+        var headRow = table.rows[0];
+        if (!headRow) return;
+        Array.prototype.forEach.call(headRow.cells, function (cell, index) {
+            // The first column is the row identity (Model, Effort, Agent, ...),
+            // not a metric. Keep it stable and non-interactive.
+            if (index === 0) return;
+            cell.title = 'Sort by this metric';
+            cell.setAttribute('data-sortable', '1');
+            cell.setAttribute('aria-sort', 'none');
+            cell.setAttribute('tabindex', '0');
+            var label = document.createElement('span');
+            label.className = 'stat-sort-label';
+            while (cell.firstChild) label.appendChild(cell.firstChild);
+            var chevron = document.createElement('span');
+            chevron.className = 'stat-sort-chevron';
+            chevron.setAttribute('aria-hidden', 'true');
+            chevron.innerHTML = '<svg viewBox="0 0 12 12" focusable="false"><path d="M2.5 7.5L6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            label.appendChild(chevron);
+            cell.appendChild(label);
+        });
     });
-    document.addEventListener('click', function (e) {
-        var th = e.target && e.target.closest ? e.target.closest('.stat-table th') : null;
+    function sortFromEventTarget(target) {
+        var th = target && target.closest ? target.closest('.stat-table th[data-sortable]') : null;
         if (!th) return;
         var table = th.closest('table');
         if (!table || table.rows.length < 3) return;
@@ -5896,6 +6175,15 @@ renderCloud(DATA.words.prompts);
         });
         var body = rows[0].parentNode;
         rows.forEach(function (r) { body.appendChild(r); });
+    }
+    document.addEventListener('click', function (e) {
+        sortFromEventTarget(e.target);
+    });
+    document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('.stat-table th[data-sortable]')) {
+            e.preventDefault();
+            sortFromEventTarget(e.target);
+        }
     });
 })();
 

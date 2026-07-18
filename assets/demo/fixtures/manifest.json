@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-18T08:10:40.200Z",
-  "source": "vscode-extension real renderers + anonymized deterministic data",
+  "generatedAt": "2026-07-18T11:23:26.685Z",
+  "source": "Product demo fixtures",
   "fixtures": [
     {
       "file": "trajectory.html",
@@ -29,8 +29,8 @@
   ],
   "session": {
     "turns": 6,
-    "captures": 18,
-    "playSteps": 28,
+    "captures": 25,
+    "playSteps": 35,
     "contextWindow": 200000
   },
   "rebuild": "node scripts/build-product-fixtures.js"

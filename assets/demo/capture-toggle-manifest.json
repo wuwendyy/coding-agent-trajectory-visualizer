@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-07-18T11:19:22.615Z",
+  "id": "capture-toggle",
+  "durationSeconds": 7,
+  "fps": 15,
+  "dimensions": {
+    "width": 1600,
+    "height": 500
+  },
+  "outputs": [
+    {
+      "theme": "light",
+      "webm": {
+        "path": "assets/demo/api-capture-toggle-light.webm",
+        "bytes": 60102
+      },
+      "mp4": {
+        "path": "assets/demo/api-capture-toggle-light.mp4",
+        "bytes": 72605
+      }
+    },
+    {
+      "theme": "dark",
+      "webm": {
+        "path": "assets/demo/api-capture-toggle-dark.webm",
+        "bytes": 59743
+      },
+      "mp4": {
+        "path": "assets/demo/api-capture-toggle-dark.mp4",
+        "bytes": 72669
+      }
+    }
+  ]
+}

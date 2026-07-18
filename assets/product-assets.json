@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-18T08:24:33.425Z",
-  "source": "Interactive fixtures rendered by the extension production UI",
+  "generatedAt": "2026-07-18T11:33:20.984Z",
+  "source": "Product screenshots",
   "command": "node scripts/capture-product-assets.js",
   "assets": [
     {
@@ -8,8 +8,8 @@
       "fixture": "trajectory",
       "state": "timeline-collapsed",
       "theme": "light",
-      "width": 1184,
-      "height": 1051,
+      "width": 2368,
+      "height": 2230,
       "selectors": [
         "#tab-timeline .header",
         "#tab-timeline .stats-grid",
@@ -24,8 +24,8 @@
       "fixture": "trajectory",
       "state": "timeline-collapsed",
       "theme": "dark",
-      "width": 1184,
-      "height": 1051,
+      "width": 2368,
+      "height": 2230,
       "selectors": [
         "#tab-timeline .header",
         "#tab-timeline .stats-grid",
@@ -40,8 +40,8 @@
       "fixture": "trajectory",
       "state": "timeline-expanded",
       "theme": "light",
-      "width": 1184,
-      "height": 465,
+      "width": 2368,
+      "height": 930,
       "selectors": [
         ".turn-event[data-turn=\"3\"]"
       ]
@@ -51,8 +51,8 @@
       "fixture": "trajectory",
       "state": "timeline-expanded",
       "theme": "dark",
-      "width": 1184,
-      "height": 465,
+      "width": 2368,
+      "height": 930,
       "selectors": [
         ".turn-event[data-turn=\"3\"]"
       ]
@@ -62,8 +62,8 @@
       "fixture": "trajectory",
       "state": "timeline-process",
       "theme": "light",
-      "width": 1154,
-      "height": 349,
+      "width": 2308,
+      "height": 698,
       "selectors": [
         ".turn-event[data-turn=\"3\"] .process-group"
       ]
@@ -73,8 +73,8 @@
       "fixture": "trajectory",
       "state": "timeline-process",
       "theme": "dark",
-      "width": 1154,
-      "height": 349,
+      "width": 2308,
+      "height": 698,
       "selectors": [
         ".turn-event[data-turn=\"3\"] .process-group"
       ]
@@ -84,8 +84,8 @@
       "fixture": "trajectory",
       "state": "timeline-tool",
       "theme": "light",
-      "width": 1108,
-      "height": 980,
+      "width": 2216,
+      "height": 1960,
       "selectors": [
         ".turn-event[data-turn=\"3\"] .tool-use-block"
       ]
@@ -95,8 +95,8 @@
       "fixture": "trajectory",
       "state": "timeline-tool",
       "theme": "dark",
-      "width": 1108,
-      "height": 980,
+      "width": 2216,
+      "height": 1960,
       "selectors": [
         ".turn-event[data-turn=\"3\"] .tool-use-block"
       ]
@@ -106,8 +106,8 @@
       "fixture": "trajectory",
       "state": "api-full",
       "theme": "light",
-      "width": 1162,
-      "height": 765,
+      "width": 2324,
+      "height": 1530,
       "selectors": [
         "[data-api-call-index=\"6\"]"
       ]
@@ -117,8 +117,8 @@
       "fixture": "trajectory",
       "state": "api-full",
       "theme": "dark",
-      "width": 1162,
-      "height": 765,
+      "width": 2324,
+      "height": 1530,
       "selectors": [
         "[data-api-call-index=\"6\"]"
       ]
@@ -128,8 +128,8 @@
       "fixture": "trajectory",
       "state": "api-raw",
       "theme": "light",
-      "width": 1162,
-      "height": 836,
+      "width": 2324,
+      "height": 1672,
       "selectors": [
         "[data-api-call-index=\"6\"]"
       ]
@@ -139,8 +139,8 @@
       "fixture": "trajectory",
       "state": "api-raw",
       "theme": "dark",
-      "width": 1162,
-      "height": 836,
+      "width": 2324,
+      "height": 1672,
       "selectors": [
         "[data-api-call-index=\"6\"]"
       ]
@@ -150,8 +150,8 @@
       "fixture": "trajectory",
       "state": "views-context",
       "theme": "light",
-      "width": 1184,
-      "height": 1111,
+      "width": 2368,
+      "height": 2276,
       "selectors": [
         "#vg-root"
       ]
@@ -161,8 +161,8 @@
       "fixture": "trajectory",
       "state": "views-context",
       "theme": "dark",
-      "width": 1184,
-      "height": 1111,
+      "width": 2368,
+      "height": 2276,
       "selectors": [
         "#vg-root"
       ]
@@ -172,8 +172,8 @@
       "fixture": "trajectory",
       "state": "views-context",
       "theme": "light",
-      "width": 1184,
-      "height": 503,
+      "width": 2368,
+      "height": 1006,
       "selectors": [
         "#vg-root .vg-overview",
         "#vg-root .vg-grid > .vg-panel:first-child"
@@ -184,8 +184,8 @@
       "fixture": "trajectory",
       "state": "views-context",
       "theme": "dark",
-      "width": 1184,
-      "height": 503,
+      "width": 2368,
+      "height": 1006,
       "selectors": [
         "#vg-root .vg-overview",
         "#vg-root .vg-grid > .vg-panel:first-child"
@@ -196,8 +196,8 @@
       "fixture": "trajectory",
       "state": "views-tool",
       "theme": "light",
-      "width": 1184,
-      "height": 288,
+      "width": 2368,
+      "height": 728,
       "selectors": [
         "#vg-root .vg-grid > .vg-panel:nth-child(3)"
       ]
@@ -207,8 +207,8 @@
       "fixture": "trajectory",
       "state": "views-tool",
       "theme": "dark",
-      "width": 1184,
-      "height": 288,
+      "width": 2368,
+      "height": 728,
       "selectors": [
         "#vg-root .vg-grid > .vg-panel:nth-child(3)"
       ]
@@ -218,8 +218,8 @@
       "fixture": "trajectory",
       "state": "views-phase",
       "theme": "light",
-      "width": 1184,
-      "height": 225,
+      "width": 2368,
+      "height": 450,
       "selectors": [
         "#vg-root .vg-grid > .vg-panel:nth-child(4)"
       ]
@@ -229,8 +229,8 @@
       "fixture": "trajectory",
       "state": "views-phase",
       "theme": "dark",
-      "width": 1184,
-      "height": 225,
+      "width": 2368,
+      "height": 450,
       "selectors": [
         "#vg-root .vg-grid > .vg-panel:nth-child(4)"
       ]
@@ -240,8 +240,8 @@
       "fixture": "trajectory",
       "state": "views-compaction",
       "theme": "light",
-      "width": 1184,
-      "height": 688,
+      "width": 2368,
+      "height": 1376,
       "selectors": [
         "#vg-root .vg-grid > .vg-panel:first-child"
       ]
@@ -251,8 +251,8 @@
       "fixture": "trajectory",
       "state": "views-compaction",
       "theme": "dark",
-      "width": 1184,
-      "height": 688,
+      "width": 2368,
+      "height": 1376,
       "selectors": [
         "#vg-root .vg-grid > .vg-panel:first-child"
       ]
@@ -262,8 +262,8 @@
       "fixture": "trajectory",
       "state": "harness-overview",
       "theme": "light",
-      "width": 1184,
-      "height": 583,
+      "width": 2368,
+      "height": 1242,
       "selectors": [
         "#tab-harness .harness-session-toolbar",
         "[data-harness-session-panel=\"overview\"].active"
@@ -274,8 +274,8 @@
       "fixture": "trajectory",
       "state": "harness-overview",
       "theme": "dark",
-      "width": 1184,
-      "height": 583,
+      "width": 2368,
+      "height": 1242,
       "selectors": [
         "#tab-harness .harness-session-toolbar",
         "[data-harness-session-panel=\"overview\"].active"
@@ -286,8 +286,8 @@
       "fixture": "trajectory",
       "state": "harness-subagents",
       "theme": "light",
-      "width": 1184,
-      "height": 214,
+      "width": 2368,
+      "height": 428,
       "selectors": [
         "#tab-harness .harness-session-toolbar",
         "[data-harness-session-panel=\"subagents\"].active"
@@ -298,8 +298,8 @@
       "fixture": "trajectory",
       "state": "harness-subagents",
       "theme": "dark",
-      "width": 1184,
-      "height": 214,
+      "width": 2368,
+      "height": 428,
       "selectors": [
         "#tab-harness .harness-session-toolbar",
         "[data-harness-session-panel=\"subagents\"].active"
@@ -310,8 +310,8 @@
       "fixture": "trajectory",
       "state": "memory",
       "theme": "light",
-      "width": 1184,
-      "height": 232,
+      "width": 2368,
+      "height": 758,
       "selectors": [
         "#tab-memory"
       ]
@@ -321,8 +321,8 @@
       "fixture": "trajectory",
       "state": "memory",
       "theme": "dark",
-      "width": 1184,
-      "height": 232,
+      "width": 2368,
+      "height": 758,
       "selectors": [
         "#tab-memory"
       ]
@@ -332,8 +332,8 @@
       "fixture": "trajectory",
       "state": "system-diff",
       "theme": "light",
-      "width": 1184,
-      "height": 580,
+      "width": 2368,
+      "height": 1160,
       "selectors": [
         "#tab-system-prompt"
       ]
@@ -343,8 +343,8 @@
       "fixture": "trajectory",
       "state": "system-diff",
       "theme": "dark",
-      "width": 1184,
-      "height": 580,
+      "width": 2368,
+      "height": 1160,
       "selectors": [
         "#tab-system-prompt"
       ]
@@ -354,8 +354,8 @@
       "fixture": "trajectory",
       "state": "tool-schema",
       "theme": "light",
-      "width": 1184,
-      "height": 231,
+      "width": 2368,
+      "height": 462,
       "selectors": [
         "#tab-tool-schemas"
       ]
@@ -365,8 +365,8 @@
       "fixture": "trajectory",
       "state": "tool-schema",
       "theme": "dark",
-      "width": 1184,
-      "height": 231,
+      "width": 2368,
+      "height": 462,
       "selectors": [
         "#tab-tool-schemas"
       ]
@@ -376,8 +376,8 @@
       "fixture": "trajectory",
       "state": "compare",
       "theme": "light",
-      "width": 1184,
-      "height": 593,
+      "width": 2368,
+      "height": 2312,
       "selectors": [
         "#cmp-root"
       ]
@@ -387,8 +387,8 @@
       "fixture": "trajectory",
       "state": "compare",
       "theme": "dark",
-      "width": 1184,
-      "height": 593,
+      "width": 2368,
+      "height": 2312,
       "selectors": [
         "#cmp-root"
       ]
@@ -398,8 +398,8 @@
       "fixture": "trajectory",
       "state": "replay",
       "theme": "light",
-      "width": 1184,
-      "height": 864,
+      "width": 2368,
+      "height": 1728,
       "selectors": [
         "#rp-root"
       ]
@@ -409,8 +409,8 @@
       "fixture": "trajectory",
       "state": "replay",
       "theme": "dark",
-      "width": 1184,
-      "height": 864,
+      "width": 2368,
+      "height": 1728,
       "selectors": [
         "#rp-root"
       ]
@@ -420,8 +420,8 @@
       "fixture": "dashboard",
       "state": "dashboard-overview",
       "theme": "light",
-      "width": 1184,
-      "height": 945,
+      "width": 2368,
+      "height": 1890,
       "selectors": [
         ".dash-header",
         "#totals-grid",
@@ -434,8 +434,8 @@
       "fixture": "dashboard",
       "state": "dashboard-overview",
       "theme": "dark",
-      "width": 1184,
-      "height": 945,
+      "width": 2368,
+      "height": 1890,
       "selectors": [
         ".dash-header",
         "#totals-grid",
@@ -448,8 +448,8 @@
       "fixture": "dashboard",
       "state": "dashboard-calendar",
       "theme": "light",
-      "width": 1184,
-      "height": 477,
+      "width": 2368,
+      "height": 954,
       "selectors": [
         "#cal-grid",
         "#cal-detail"
@@ -460,8 +460,8 @@
       "fixture": "dashboard",
       "state": "dashboard-calendar",
       "theme": "dark",
-      "width": 1184,
-      "height": 477,
+      "width": 2368,
+      "height": 954,
       "selectors": [
         "#cal-grid",
         "#cal-detail"
@@ -472,8 +472,8 @@
       "fixture": "dashboard",
       "state": "dashboard-habits",
       "theme": "light",
-      "width": 1184,
-      "height": 424,
+      "width": 2368,
+      "height": 848,
       "selectors": [
         "#user-cards",
         "#hour-chart",
@@ -485,8 +485,8 @@
       "fixture": "dashboard",
       "state": "dashboard-habits",
       "theme": "dark",
-      "width": 1184,
-      "height": 424,
+      "width": 2368,
+      "height": 848,
       "selectors": [
         "#user-cards",
         "#hour-chart",
@@ -498,8 +498,8 @@
       "fixture": "harness",
       "state": "agent-setup-memory-open",
       "theme": "light",
-      "width": 1184,
-      "height": 884,
+      "width": 2368,
+      "height": 1768,
       "selectors": [
         ".harness-library-subnav",
         ".harness-library > .timeline-controls",
@@ -511,8 +511,8 @@
       "fixture": "harness",
       "state": "agent-setup-memory-open",
       "theme": "dark",
-      "width": 1184,
-      "height": 884,
+      "width": 2368,
+      "height": 1768,
       "selectors": [
         ".harness-library-subnav",
         ".harness-library > .timeline-controls",
@@ -524,8 +524,8 @@
       "fixture": "harness",
       "state": "agent-setup-skills-open",
       "theme": "light",
-      "width": 1184,
-      "height": 800,
+      "width": 2368,
+      "height": 1600,
       "selectors": [
         ".harness-library-subnav",
         ".harness-library > .timeline-controls",
@@ -537,12 +537,38 @@
       "fixture": "harness",
       "state": "agent-setup-skills-open",
       "theme": "dark",
-      "width": 1184,
-      "height": 800,
+      "width": 2368,
+      "height": 1600,
       "selectors": [
         ".harness-library-subnav",
         ".harness-library > .timeline-controls",
         "[data-harness-panel=\"skills\"].active .harness-panel-scroll > *"
+      ]
+    },
+    {
+      "file": "shots/agent-setup-hooks-light.png",
+      "fixture": "harness",
+      "state": "agent-setup-hooks-open",
+      "theme": "light",
+      "width": 2368,
+      "height": 1412,
+      "selectors": [
+        ".harness-library-subnav",
+        ".harness-library > .timeline-controls",
+        "[data-harness-panel=\"hooks\"].active .harness-panel-scroll > *"
+      ]
+    },
+    {
+      "file": "shots/agent-setup-hooks-dark.png",
+      "fixture": "harness",
+      "state": "agent-setup-hooks-open",
+      "theme": "dark",
+      "width": 2368,
+      "height": 1412,
+      "selectors": [
+        ".harness-library-subnav",
+        ".harness-library > .timeline-controls",
+        "[data-harness-panel=\"hooks\"].active .harness-panel-scroll > *"
       ]
     }
   ]

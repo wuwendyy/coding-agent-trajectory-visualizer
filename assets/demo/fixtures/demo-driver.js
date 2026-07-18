@@ -5,6 +5,7 @@
   var pageKind = window.__trajectoryDemo && window.__trajectoryDemo.kind || 'trajectory';
   var activeRun = 0;
   var timers = [];
+  var preparingState = false;
   var cursor = document.createElement('div');
   cursor.className = 'trajectory-demo-cursor';
   cursor.setAttribute('aria-hidden', 'true');
@@ -73,8 +74,8 @@
     if (mode === 'center') targetTop -= Math.max(0, (innerHeight - rect.height) / 2);
     else if (mode === 'end') targetTop -= Math.max(0, innerHeight - rect.height - 14);
     else targetTop -= 14;
-    window.scrollTo({ top: Math.max(0, targetTop), left: scrollX, behavior: 'smooth' });
-    await new Promise(function (resolve) { setTimeout(resolve, 460); });
+    window.scrollTo({ top: Math.max(0, targetTop), left: scrollX, behavior: preparingState ? 'auto' : 'smooth' });
+    await new Promise(function (resolve) { setTimeout(resolve, preparingState ? 45 : 460); });
   }
 
   async function moveCursor(element) {
@@ -89,6 +90,12 @@
   async function clickElement(element, options) {
     if (!element) return false;
     options = options || {};
+    if (preparingState) {
+      if (options.focus !== false) await focusElement(element, options.block || 'center');
+      element.click();
+      await new Promise(function (resolve) { setTimeout(resolve, 75); });
+      return true;
+    }
     var clickRun = activeRun;
     if (options.focus !== false) await focusElement(element, options.block || 'center');
     if (clickRun !== activeRun) return false;
@@ -156,6 +163,10 @@
 
   async function openApiCallFromTimeline() {
     await resetTimeline();
+    return openPreparedApiCall();
+  }
+
+  async function openPreparedApiCall() {
     var turn = await openTurn(3);
     var button = await waitFor(function () { return query('[data-open-api-call="6"]', turn); }, 3000);
     if (button) await clickElement(button, { block: 'center', wait: 850 });
@@ -202,6 +213,11 @@
       var raw = query('[data-tool-input-view="raw"]', tool);
       if (raw) raw.click();
       await focusElement(tool, 'center');
+    } else if (state === 'timeline-api-call') {
+      await resetTimeline();
+      var apiTurn = await openTurn(3);
+      var apiButton = await waitFor(function () { return query('[data-open-api-call="6"]', apiTurn); }, 3000);
+      await focusElement(apiButton || apiTurn, 'center');
     } else if (state === 'api-full' || state === 'api-raw' || state === 'api-messages') {
       var call = await openApiCallFromTimeline();
       if (state === 'api-raw') {
@@ -245,16 +261,28 @@
       await focusElement(panel || query('#tab-harness'), 'start');
     } else if (state === 'memory') {
       await clickTab('memory');
-      var memoryGroup = await waitFor(function () { return query('#tab-memory .collapsible-header'); }, 3000);
-      if (memoryGroup) memoryGroup.click();
-      await focusElement(query('#tab-memory'), 'start');
+      var memoryGroups = queryAll('#tab-memory details.mem-tree-group');
+      memoryGroups.slice(0, 2).forEach(function (group) { group.open = true; });
+      var memoryFile = await waitFor(function () { return query('#tab-memory .content-block.mem-item .collapsible-header'); }, 3000);
+      if (memoryFile) memoryFile.click();
+      await focusElement(query('#tab-memory .memory-tab-toolbar') || query('#tab-memory'), 'start');
     } else if (state === 'replay') {
       await clickTab('replay');
-      var replay = await waitFor(function () { return query('#rp-root [data-rp="play"]') || query('#rp-root'); }, 4000);
+      var replay = await waitFor(function () { return query('#rp-root [data-rp="scrub"]') || query('#rp-root'); }, 4000);
+      var replayScrub = query('#rp-root [data-rp="scrub"]');
+      if (replayScrub && Number(replayScrub.max) > 1) {
+        replayScrub.value = String(Math.max(1, Math.round(Number(replayScrub.max) * 0.58)));
+        replayScrub.dispatchEvent(new Event('input', { bubbles: true }));
+      }
       await focusElement(replay, 'start');
     } else if (state === 'compare') {
       await clickTab('compare');
       var compare = await waitFor(function () { return query('#cmp-root .cmp-shell') || query('#cmp-root'); }, 4000);
+      var compareScrub = query('#cmp-root [data-cmp="scrub"]');
+      if (compareScrub) {
+        compareScrub.value = '64';
+        compareScrub.dispatchEvent(new Event('input', { bubbles: true }));
+      }
       await focusElement(compare, 'start');
     } else if (state === 'system-diff') {
       await clickTab('capture');
@@ -301,15 +329,19 @@
 
   async function prepareState(state) {
     cursor.classList.remove('is-visible');
-    if (pageKind === 'trajectory') await prepareTrajectoryState(state);
-    else if (pageKind === 'dashboard') await prepareDashboardState(state);
-    else await prepareHarnessState(state);
+    preparingState = true;
+    try {
+      if (pageKind === 'trajectory') await prepareTrajectoryState(state);
+      else if (pageKind === 'dashboard') await prepareDashboardState(state);
+      else await prepareHarnessState(state);
+    } finally {
+      preparingState = false;
+    }
     document.documentElement.setAttribute('data-demo-state-ready', state || 'default');
     window.parent.postMessage({ type: 'trajectory-demo-ready', kind: pageKind, state: state || 'default' }, '*');
   }
 
   async function timelineLoop(run) {
-    await resetTimeline();
     var turn = query('.turn-event[data-turn="3"]');
     announce('timeline', 'collapsed', 'Turns stay compact until you need one.');
     await focusElement(turn, 'center'); if (!await sleep(1150, run)) return;
@@ -325,11 +357,10 @@
       var close = query('[data-reader-close]'); if (close) await clickElement(close, { focus: false, wait: 350 });
     }
     if (!await sleep(750, run)) return;
-    if (run === activeRun) start('timeline');
+    finish(run, 'timeline', 'Turn reading demo complete.');
   }
 
   async function processLoop(run) {
-    await resetTimeline();
     var turn = await openTurn(3);
     announce('process', 'messages', 'Agent process starts in the readable Messages only view.');
     var process = await openProcess(turn); if (!await sleep(1350, run)) return;
@@ -343,12 +374,12 @@
       await clickElement(raw, { block: 'center', wait: 650 });
     }
     if (!await sleep(1150, run)) return;
-    if (run === activeRun) start('process');
+    finish(run, 'process', 'Agent process demo complete.');
   }
 
   async function apiLoop(run) {
     announce('api', 'timeline-call', 'Every captured Timeline step keeps its session and turn call number.');
-    var call = await openApiCallFromTimeline(); if (!call || !await sleep(1150, run)) return;
+    var call = await openPreparedApiCall(); if (!call || !await sleep(1150, run)) return;
     announce('api', 'capture', 'Open in API Capture jumps to the complete, paged request.');
     await focusElement(call, 'start'); if (!await sleep(1250, run)) return;
     var messages = byText('.api-call-section-summary', 'Messages Sent', call);
@@ -359,13 +390,13 @@
     if (!await sleep(1150, run)) return;
     var reader = query('.capture-reader-open', call);
     if (reader) {
-      announce('api', 'reader', 'Read one long message page full screen without expanding the whole call.');
+      announce('api', 'reader', 'Read one long message or field full screen without expanding the whole call.');
       await clickElement(reader, { block: 'center', wait: 700 });
       if (!await sleep(950, run)) return;
       var close = query('[data-reader-close]'); if (close) close.click();
     }
     if (!await sleep(750, run)) return;
-    if (run === activeRun) start('api');
+    finish(run, 'api', 'API Capture demo complete.');
   }
 
   async function viewsLoop(run) {
@@ -380,7 +411,7 @@
     if (!await sleep(1150, run)) return;
     var compact = query('[data-vg="compactList"] [data-compaction-id]', root);
     if (compact) {
-      announce('views', 'compaction', 'Open a compaction to inspect its summary and exact messages kept.');
+      announce('views', 'compaction', 'Open a compaction to read its retained summary.');
       await clickElement(compact, { block: 'center', wait: 850 });
       if (!await sleep(1300, run)) return;
     }
@@ -390,7 +421,7 @@
       await clickElement(phase, { block: 'center', wait: 550 });
     }
     if (!await sleep(1050, run)) return;
-    if (run === activeRun) start('views');
+    finish(run, 'views', 'Linked Views demo complete.');
   }
 
   async function dashboardLoop(run) {
@@ -406,14 +437,23 @@
     announce('dashboard', 'habits', 'Hours, prompt habits, and frequent words reveal how you actually work.');
     await focusElement(query('#user-cards'), 'start');
     if (!await sleep(1300, run)) return;
-    if (run === activeRun) start('dashboard');
+    finish(run, 'dashboard', 'Dashboard demo complete.');
   }
 
   async function findSessionLoop(run) {
     /* This scene is rendered by the website shell, not an extension webview. */
     announce('find-session', 'ready', 'Find sessions by time or path, then open the exact title you remember.');
     if (!await sleep(2200, run)) return;
-    if (run === activeRun) start('find-session');
+    finish(run, 'find-session', 'Session finder demo complete.');
+  }
+
+  function finish(run, scene, caption) {
+    if (run !== activeRun) return;
+    document.body.classList.remove('trajectory-demo-running');
+    document.documentElement.removeAttribute('data-demo-state-ready');
+    cursor.classList.remove('is-visible');
+    announce(scene, 'complete', caption);
+    window.parent.postMessage({ type: 'trajectory-demo-ended', scene: scene }, '*');
   }
 
   function stop() {
@@ -430,10 +470,20 @@
     cursor.classList.remove('is-visible');
   }
 
-  function start(scene) {
+  async function start(scene) {
     stop();
     var run = activeRun;
     scene = scene || params.get('scene') || (pageKind === 'dashboard' ? 'dashboard' : 'timeline');
+    var desiredState = pageKind === 'dashboard' || scene === 'dashboard' ? 'dashboard-overview' : ({
+      timeline: 'timeline-collapsed',
+      process: 'timeline-process',
+      api: 'timeline-api-call',
+      views: 'views-context'
+    })[scene];
+    if (desiredState && document.documentElement.getAttribute('data-demo-state-ready') !== desiredState) {
+      await prepareState(desiredState);
+      if (run !== activeRun) return;
+    }
     document.body.classList.add('trajectory-demo-running');
     document.documentElement.removeAttribute('data-demo-state-ready');
     if (pageKind === 'dashboard' || scene === 'dashboard') dashboardLoop(run);

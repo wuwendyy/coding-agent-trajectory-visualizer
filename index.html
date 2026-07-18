@@ -139,7 +139,6 @@
         <header class="section-copy tour-copy">
           <p class="eyebrow"><span></span> 55-second product tour</p>
           <h2 id="tour-title">From “where was that session?” to the exact request.</h2>
-          <p>The tour uses the extension’s real production UI with deterministic, anonymized data—not a slideshow of one screenshot.</p>
           <ol class="tour-chapters" aria-label="Tour chapters">
             <li><button type="button" data-tour-seek="0"><span>01</span><div><strong>Find a session</strong><small>Time, path, title</small></div></button></li>
             <li><button type="button" data-tour-seek="7"><span>02</span><div><strong>Read the Turn</strong><small>Prompt, response, reader</small></div></button></li>
@@ -151,12 +150,12 @@
         </header>
         <div class="tour-player" data-tour-player>
           <div class="demo-window tour-window">
-            <div class="window-bar"><span></span><span></span><span></span><strong>Trajectory Visualizer · Full tour</strong><small>Real UI</small></div>
+            <div class="window-bar"><span></span><span></span><span></span><strong>Trajectory Visualizer · Full tour</strong><button class="window-expand" type="button" data-tour-expand aria-label="Open the product tour in a larger window">Expand</button></div>
             <video muted playsinline preload="metadata" data-tour-video poster="./assets/shots/views-overview-light.png" aria-label="Full product tour of Coding Agent Trajectory Visualizer">
               <source data-tour-source="webm" src="./assets/demo/trajectory-visualizer-tour-light.webm" type="video/webm">
               <source data-tour-source="mp4" src="./assets/demo/trajectory-visualizer-tour-light.mp4" type="video/mp4">
             </video>
-            <div class="tour-poster" data-tour-poster hidden><img data-theme-src-light="./assets/shots/views-overview-light.png" data-theme-src-dark="./assets/shots/views-overview-dark.png" src="./assets/shots/views-overview-light.png" alt="Views overview from the extension"><p>Play the tour to watch real nested interactions.</p></div>
+            <div class="tour-poster" data-tour-poster hidden><img data-theme-src-light="./assets/shots/views-overview-light.png" data-theme-src-dark="./assets/shots/views-overview-dark.png" src="./assets/shots/views-overview-light.png" alt="Views overview from the extension"></div>
             <button class="tour-play" type="button" data-tour-toggle aria-label="Play full product tour"><span aria-hidden="true">▶</span></button>
             <div class="tour-progress" aria-hidden="true"><i data-tour-progress></i></div>
           </div>
@@ -169,7 +168,6 @@
       <div class="shell intro-grid">
         <p class="eyebrow"><span></span> Five main features</p>
         <h2 id="features-title">Start from the question you need answered.</h2>
-        <p>Each live demo opens the actual extension DOM. Pause it, click inside, or replay the guided path.</p>
       </div>
     </section>
 
@@ -184,7 +182,7 @@
         </div>
         <div class="live-demo recover-live" data-live-demo data-scene="timeline">
           <div class="demo-window">
-            <div class="window-bar"><span></span><span></span><span></span><strong>Timeline · Turn reader</strong><small>Live UI</small></div>
+            <div class="window-bar"><span></span><span></span><span></span><strong>Timeline · Turn reader</strong><button class="window-expand" type="button" data-demo-expand aria-label="Open Timeline demo in a larger window">Expand</button></div>
             <div class="recover-live-body">
               <aside class="recover-side" data-recover-side>
                 <div class="recover-mode"><button class="is-active">Time</button><button>Path</button></div>
@@ -193,10 +191,10 @@
                 <button class="recover-session"><i class="codex-dot"></i><span>Accessible palette<small>3:42 PM</small></span></button>
                 <div class="recover-search">⌕ Search all sessions</div>
               </aside>
-              <iframe title="Live Timeline demo" loading="lazy" data-demo-src="./assets/demo/fixtures/trajectory.html?scene=timeline" data-demo-theme-frame></iframe>
+              <iframe title="Timeline demo" loading="lazy" tabindex="-1" data-demo-src="./assets/demo/fixtures/trajectory.html?scene=timeline&amp;state=timeline-collapsed" data-demo-theme-frame></iframe>
             </div>
           </div>
-          <div class="demo-caption"><span>LIVE</span><p data-demo-caption>Turns stay compact until you need one.</p><button type="button" data-demo-replay>Replay</button></div>
+          <div class="demo-caption"><span data-demo-status>READY</span><p data-demo-caption>Turns stay compact until you need one.</p><button type="button" data-demo-toggle>Play</button></div>
         </div>
       </div>
     </section>
@@ -210,12 +208,26 @@
           <p>Jump from an inline Timeline call to the complete API Capture: prompt assembly, system blocks, message history, tool schemas, response events, timing, and raw JSON.</p>
           <ul class="story-points"><li>Session-global and Turn-local call numbers stay linked</li><li>Long sections page by complete message or content block</li><li>Every raw block can open in the full-screen reader</li></ul>
         </div>
-        <div class="live-demo" data-live-demo data-scene="api">
-          <div class="demo-window">
-            <div class="window-bar"><span></span><span></span><span></span><strong>Timeline → API Capture</strong><small>Live UI</small></div>
-            <iframe title="Live API Capture demo" loading="lazy" data-demo-src="./assets/demo/fixtures/trajectory.html?scene=api" data-demo-theme-frame></iframe>
+        <div class="api-demo-stack">
+          <div class="capture-toggle-demo" data-capture-toggle-player>
+            <div class="demo-window capture-toggle-window">
+              <div class="window-bar"><span></span><span></span><span></span><strong>API Capture · Off → On</strong><button class="window-expand" type="button" data-capture-expand aria-label="Open API Capture toggle demo in a larger window">Expand</button></div>
+              <video muted playsinline preload="metadata" data-capture-video aria-label="Enabling local API Capture">
+                <source data-capture-source="webm" src="./assets/demo/api-capture-toggle-light.webm" type="video/webm">
+                <source data-capture-source="mp4" src="./assets/demo/api-capture-toggle-light.mp4" type="video/mp4">
+              </video>
+              <button class="tour-play compact-play" type="button" data-capture-toggle aria-label="Play API Capture toggle demo"><span aria-hidden="true">▶</span></button>
+              <div class="tour-progress" aria-hidden="true"><i data-capture-progress></i></div>
+            </div>
+            <div class="demo-caption"><span data-capture-status>READY</span><p>Enable capture only when you need exact Claude API evidence.</p><button type="button" data-capture-replay>Replay</button></div>
           </div>
-          <div class="demo-caption"><span>LIVE</span><p data-demo-caption>Open the captured call from its exact Timeline step.</p><button type="button" data-demo-replay>Replay</button></div>
+          <div class="live-demo" data-live-demo data-scene="api">
+            <div class="demo-window">
+              <div class="window-bar"><span></span><span></span><span></span><strong>Timeline → API Capture</strong><button class="window-expand" type="button" data-demo-expand aria-label="Open API Capture demo in a larger window">Expand</button></div>
+              <iframe title="API Capture demo" loading="lazy" tabindex="-1" data-demo-src="./assets/demo/fixtures/trajectory.html?scene=api&amp;state=timeline-api-call" data-demo-theme-frame></iframe>
+            </div>
+            <div class="demo-caption"><span data-demo-status>READY</span><p data-demo-caption>Open the captured call from its exact Timeline step.</p><button type="button" data-demo-toggle>Play</button></div>
+          </div>
         </div>
       </div>
     </section>
@@ -227,14 +239,14 @@
           <p class="story-kicker">Understand the Run</p>
           <h2>One playhead. Every process lens.</h2>
           <p>Move or shrink the Overview window and Context, Prompt Workload, Tool Use, transitions, compaction, and Phase Map all follow the same selected part of the run.</p>
-          <ul class="story-points"><li>Compare steps driven with context added correctly</li><li>Inspect Summary After Compaction and exact messages kept</li><li>Jump any prompt, tool group, phase, or failure back to Timeline</li></ul>
+          <ul class="story-points"><li>Compare steps driven with context added correctly</li><li>Read the retained Summary After Compaction</li><li>Jump any prompt, tool group, phase, or failure back to Timeline</li></ul>
         </div>
         <div class="live-demo" data-live-demo data-scene="views">
           <div class="demo-window">
-            <div class="window-bar"><span></span><span></span><span></span><strong>Views · Linked analysis</strong><small>Live UI</small></div>
-            <iframe title="Live Views analysis demo" loading="lazy" data-demo-src="./assets/demo/fixtures/trajectory.html?scene=views" data-demo-theme-frame></iframe>
+            <div class="window-bar"><span></span><span></span><span></span><strong>Views · Linked analysis</strong><button class="window-expand" type="button" data-demo-expand aria-label="Open Views demo in a larger window">Expand</button></div>
+            <iframe title="Views analysis demo" loading="lazy" tabindex="-1" data-demo-src="./assets/demo/fixtures/trajectory.html?scene=views&amp;state=views-context" data-demo-theme-frame></iframe>
           </div>
-          <div class="demo-caption"><span>LIVE</span><p data-demo-caption>Shrink the Overview window and every panel follows.</p><button type="button" data-demo-replay>Replay</button></div>
+          <div class="demo-caption"><span data-demo-status>READY</span><p data-demo-caption>Shrink the Overview window and every panel follows.</p><button type="button" data-demo-toggle>Play</button></div>
         </div>
       </div>
     </section>
@@ -250,10 +262,10 @@
         </div>
         <div class="live-demo" data-live-demo data-scene="dashboard" data-demo-fixture="dashboard">
           <div class="demo-window">
-            <div class="window-bar"><span></span><span></span><span></span><strong>Coding Agent Dashboard</strong><small>Live UI</small></div>
-            <iframe title="Live coding-agent Dashboard demo" loading="lazy" data-demo-src="./assets/demo/fixtures/dashboard.html?scene=dashboard" data-demo-theme-frame></iframe>
+            <div class="window-bar"><span></span><span></span><span></span><strong>Coding Agent Dashboard</strong><button class="window-expand" type="button" data-demo-expand aria-label="Open Dashboard demo in a larger window">Expand</button></div>
+            <iframe title="Coding-agent Dashboard demo" loading="lazy" tabindex="-1" data-demo-src="./assets/demo/fixtures/dashboard.html?scene=dashboard&amp;state=dashboard-overview" data-demo-theme-frame></iframe>
           </div>
-          <div class="demo-caption"><span>LIVE</span><p data-demo-caption>Runtime Rank grows with recorded agent work time.</p><button type="button" data-demo-replay>Replay</button></div>
+          <div class="demo-caption"><span data-demo-status>READY</span><p data-demo-caption>Runtime Rank grows with recorded agent work time.</p><button type="button" data-demo-toggle>Play</button></div>
         </div>
       </div>
     </section>
@@ -284,7 +296,6 @@
       <div class="shell">
         <header class="library-heading">
           <div><p class="eyebrow"><span></span> Feature library</p><h2 id="library-title">The rest of the workflow, without the long manual.</h2></div>
-          <p>Each compact group uses real extension screenshots. The short labels show what is present; click any image for full size.</p>
         </header>
 
         <div class="library-grid">
@@ -335,17 +346,23 @@
           </article>
 
           <article class="library-card">
-            <div class="library-card-head"><span>06</span><div><h3>More workflows</h3><p>Compare, replay, and inspect the setup behind the run.</p></div></div>
-            <div class="workflow-grid">
+            <div class="library-card-head"><span>06</span><div><h3>Memory</h3><p>Read this session’s context or review reusable memory across projects.</p></div></div>
+            <div class="library-media-pair memory-media-pair">
+              <div class="memory-showcase"><span>Session Memory</span><button class="library-media" type="button" data-lightbox data-theme-src-light="./assets/shots/session-memory-light.png" data-theme-src-dark="./assets/shots/session-memory-dark.png" data-lightbox-alt="Session Memory tab"><img data-theme-src-light="./assets/shots/session-memory-light.png" data-theme-src-dark="./assets/shots/session-memory-dark.png" src="./assets/shots/session-memory-light.png" alt="Session Memory tab" loading="lazy"></button><p>See the instructions and memory that shaped this run.</p></div>
+              <div class="memory-showcase"><span>Agent Setup Memory</span><button class="library-media" type="button" data-lightbox data-theme-src-light="./assets/shots/agent-setup-memory-light.png" data-theme-src-dark="./assets/shots/agent-setup-memory-dark.png" data-lightbox-alt="Agent Setup Memory library"><img data-theme-src-light="./assets/shots/agent-setup-memory-light.png" data-theme-src-dark="./assets/shots/agent-setup-memory-dark.png" src="./assets/shots/agent-setup-memory-light.png" alt="Agent Setup Memory library" loading="lazy"></button><p>Search reusable Claude and Codex memory across projects.</p></div>
+            </div>
+            <div class="feature-chips"><span>Session Memory</span><span>Project instructions</span><span>Auto-memory</span><span>Agent Setup</span><span>Claude + Codex</span><span>Search</span><span>Preview</span><span>Edit source</span></div>
+          </article>
+
+          <article class="library-card">
+            <div class="library-card-head"><span>07</span><div><h3>Compare &amp; replay</h3><p>Contrast two trajectories or play one back as a conversation.</p></div></div>
+            <div class="workflow-grid workflow-grid-two">
               <button type="button" data-lightbox data-theme-src-light="./assets/shots/compare-light.png" data-theme-src-dark="./assets/shots/compare-dark.png" data-lightbox-alt="Compare Claude Code and Codex trajectories"><img data-theme-src-light="./assets/shots/compare-light.png" data-theme-src-dark="./assets/shots/compare-dark.png" src="./assets/shots/compare-light.png" alt="Compare trajectories" loading="lazy"><span>Compare</span></button>
               <button type="button" data-lightbox data-theme-src-light="./assets/shots/replay-light.png" data-theme-src-dark="./assets/shots/replay-dark.png" data-lightbox-alt="Replay a coding-agent session"><img data-theme-src-light="./assets/shots/replay-light.png" data-theme-src-dark="./assets/shots/replay-dark.png" src="./assets/shots/replay-light.png" alt="Replay a session" loading="lazy"><span>Replay</span></button>
-              <button type="button" data-lightbox data-theme-src-light="./assets/shots/agent-setup-memory-light.png" data-theme-src-dark="./assets/shots/agent-setup-memory-dark.png" data-lightbox-alt="Agent Setup Memory library"><img data-theme-src-light="./assets/shots/agent-setup-memory-light.png" data-theme-src-dark="./assets/shots/agent-setup-memory-dark.png" src="./assets/shots/agent-setup-memory-light.png" alt="Agent Setup Memory" loading="lazy"><span>Memory</span></button>
             </div>
-            <div class="feature-chips"><span>Compare agents</span><span>Replay</span><span>Session Harness</span><span>Session Memory</span><span>Agent Setup</span><span>Skills</span><span>Hooks + MCP</span><span>Preview / edit</span></div>
+            <div class="feature-chips"><span>Shared playhead</span><span>Claude vs Codex</span><span>Process differences</span><span>Chat playback</span><span>Speed control</span><span>Prompt + response</span></div>
           </article>
         </div>
-
-        <p class="library-note"><strong>Compaction, clarified:</strong> “Summary After Compaction” is the readable replacement for older history. “Exact Messages Kept After Compaction” are original messages carried forward verbatim, outside that summary.</p>
       </div>
     </section>
 
@@ -366,8 +383,18 @@
   </footer>
 
   <dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightbox-title">
-    <div class="lightbox-bar"><span id="lightbox-title">Product view</span><button type="button" data-lightbox-close aria-label="Close full-size image">×</button></div>
-    <div class="lightbox-body"><img data-lightbox-image alt=""></div>
+    <div class="lightbox-bar">
+      <button class="lightbox-nav" type="button" data-lightbox-previous aria-label="Previous image">←</button>
+      <span id="lightbox-title">Product view</span>
+      <span class="lightbox-count" data-lightbox-count></span>
+      <button class="lightbox-nav" type="button" data-lightbox-next aria-label="Next image">→</button>
+      <button type="button" data-lightbox-close aria-label="Close enlarged media">×</button>
+    </div>
+    <div class="lightbox-body">
+      <img data-lightbox-image alt="">
+      <video data-lightbox-video controls muted playsinline hidden></video>
+      <iframe data-lightbox-frame title="Enlarged product demo" tabindex="-1" hidden></iframe>
+    </div>
   </dialog>
 
   <script src="./script.js"></script>

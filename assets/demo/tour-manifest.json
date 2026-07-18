@@ -1,32 +1,33 @@
 {
-  "generatedAt": "2026-07-18T09:12:03.649Z",
+  "generatedAt": "2026-07-18T11:19:03.352Z",
+  "id": "tour",
   "durationSeconds": 55,
-  "fps": 12,
+  "fps": 15,
   "dimensions": {
-    "width": 1280,
-    "height": 720
+    "width": 1920,
+    "height": 1080
   },
   "outputs": [
     {
       "theme": "light",
       "webm": {
         "path": "assets/demo/trajectory-visualizer-tour-light.webm",
-        "bytes": 1184050
+        "bytes": 2310900
       },
       "mp4": {
         "path": "assets/demo/trajectory-visualizer-tour-light.mp4",
-        "bytes": 1570772
+        "bytes": 3571443
       }
     },
     {
       "theme": "dark",
       "webm": {
         "path": "assets/demo/trajectory-visualizer-tour-dark.webm",
-        "bytes": 1257431
+        "bytes": 2496098
       },
       "mp4": {
         "path": "assets/demo/trajectory-visualizer-tour-dark.mp4",
-        "bytes": 1718494
+        "bytes": 3932365
       }
     }
   ]
