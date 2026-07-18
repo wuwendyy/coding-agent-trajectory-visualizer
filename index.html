@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Coding Agent Trajectory Visualizer turns Claude Code and Codex session history into searchable timelines, exact Claude API evidence, replay, process views, analytics, and inspectable agent harnesses inside VS Code.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coding Agent Trajectory Visualizer">
+  <meta property="og:description" content="Find any coding-agent session. Read every layer. Understand the run.">
+  <meta property="og:image" content="./assets/social-preview.png">
+  <meta property="og:url" content="https://wuwendyy.github.io/coding-agent-trajectory-visualizer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coding Agent Trajectory Visualizer">
+  <meta name="twitter:description" content="Local-first trajectory evidence for Claude Code and Codex in VS Code.">
+  <meta name="twitter:image" content="./assets/social-preview.png">
+  <title>Coding Agent Trajectory Visualizer — Read, inspect, and understand agent sessions</title>
+  <link rel="canonical" href="https://wuwendyy.github.io/coding-agent-trajectory-visualizer/">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317191e'/%3E%3Cpath d='M5 22l7-8 5 4 10-12' fill='none' stroke='%237aa7f7' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='14' r='2' fill='%237ec493'/%3E%3Ccircle cx='17' cy='18' r='2' fill='%23a68bd4'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('trajectory-site-theme') || 'auto';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (_) { document.documentElement.setAttribute('data-theme', 'auto'); }
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Coding Agent Trajectory Visualizer",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Visual Studio Code",
+    "softwareVersion": "0.5.2",
+    "description": "A local-first VS Code extension for finding, reading, inspecting, replaying, and visually analyzing Claude Code and Codex sessions.",
+    "url": "https://marketplace.visualstudio.com/items?itemName=wuwendyy.trajectory-viewer",
+    "downloadUrl": "https://marketplace.visualstudio.com/items?itemName=wuwendyy.trajectory-viewer",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" data-site-nav>
+    <div class="nav-inner shell">
+      <a class="brand" href="#top" aria-label="Trajectory Visualizer home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Trajectory Visualizer</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#tour">Tour</a>
+        <a href="#features">Main features</a>
+        <a href="#library">Feature library</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+      <a class="nav-install" href="https://marketplace.visualstudio.com/items?itemName=wuwendyy.trajectory-viewer" target="_blank" rel="noopener">Install</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Local-first trajectory evidence for VS Code</p>
+          <h1>Understand what your coding agent <em>actually did.</em></h1>
+          <p class="hero-lede">Find any Claude Code or Codex session, read every layer of the conversation, inspect the exact Claude request, and see context, tools, phases, failures, and compaction as one trajectory.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://marketplace.visualstudio.com/items?itemName=wuwendyy.trajectory-viewer" target="_blank" rel="noopener">Install for VS Code <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#tour">Watch the full tour <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-facts" aria-label="Product facts">
+            <span><i class="claude-dot"></i>Claude Code</span>
+            <span><i class="codex-dot"></i>Codex</span>
+            <span><i class="local-dot"></i>Sessions stay local</span>
+          </div>
+        </div>
+
+        <div class="hero-product" data-finder-demo aria-label="Animated preview of session discovery and trajectory analysis">
+          <div class="window-bar"><span></span><span></span><span></span><strong>Trajectory Visualizer</strong><small>Live session</small></div>
+          <div class="hero-product-body">
+            <aside class="finder-pane">
+              <div class="finder-title"><strong>TRAJECTORY EXPLORER</strong><span>↻</span></div>
+              <div class="finder-tabs" role="presentation"><button class="is-active" data-finder-mode="time">By time</button><button data-finder-mode="path">By path</button></div>
+              <div class="finder-tree is-active" data-finder-tree="time">
+                <p><b>▾</b> July 2026 <span>9</span></p>
+                <p class="indent"><b>▾</b> Wed, Jul 15 <span>3</span></p>
+                <button class="session-row is-active"><i class="claude-dot"></i><span><strong>Make checkout retries observable</strong><small>10:22 AM · 312 KB</small></span></button>
+                <button class="session-row"><i class="codex-dot"></i><span><strong>Refactor accessible palette</strong><small>3:42 PM · 184 KB</small></span></button>
+                <p class="indent"><b>›</b> Tue, Jul 14 <span>6</span></p>
+              </div>
+              <div class="finder-tree" data-finder-tree="path">
+                <p><b>▾</b> Claude Code</p>
+                <p class="indent"><b>▾</b> D:/work/checkout-studio <span>7</span></p>
+                <button class="session-row is-active"><i class="claude-dot"></i><span><strong>Make checkout retries observable</strong><small>Jul 15 · 10:22 AM</small></span></button>
+                <p><b>▾</b> Codex</p>
+                <p class="indent"><b>›</b> D:/work/design-system <span>5</span></p>
+              </div>
+              <div class="finder-search"><span>⌕</span> Search prompts, responses, tools…</div>
+            </aside>
+            <div class="trajectory-preview">
+              <div class="preview-head"><div><span class="provider-pill"><i class="claude-dot"></i> Claude Code</span><h3>Make checkout retries observable and safe</h3></div><small>6 turns · 18 API calls · 12 tools</small></div>
+              <div class="preview-metrics"><span><b>146.9K</b> peak context</span><span><b>1</b> compaction</span><span><b>15</b> tests passed</span></div>
+              <div class="context-mini">
+                <div class="context-mini-head"><span>Context trajectory</span><b>200K limit</b></div>
+                <svg viewBox="0 0 600 148" preserveAspectRatio="none" role="img" aria-label="Context curve with one compaction drop">
+                  <g class="grid-lines"><path d="M0 35H600M0 78H600M0 121H600"></path></g>
+                  <path class="limit-line" d="M0 15H600"></path>
+                  <path class="area-line" d="M0 132L70 118L140 101L210 72L280 35L330 29L350 124L420 106L500 78L600 48L600 148L0 148Z"></path>
+                  <path class="curve-line" d="M0 132L70 118L140 101L210 72L280 35L330 29L350 124L420 106L500 78L600 48"></path>
+                  <path class="compact-line" d="M350 16V136"></path>
+                  <circle cx="500" cy="78" r="6"></circle>
+                </svg>
+              </div>
+              <div class="turn-stack">
+                <div class="mini-turn"><span>Turn 4</span><p>Investigate the duplicate charge report…</p><em>3 calls</em></div>
+                <div class="mini-turn is-current"><span>Turn 5</span><p>Continue from the compaction summary…</p><em>3 calls</em></div>
+                <div class="mini-turn"><span>Turn 6</span><p>Do one final review and typecheck…</p><em>2 calls</em></div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-product-note"><span data-finder-caption>Find the exact session by date, time, title, or path.</span><i>Live refresh</i></div>
+        </div>
+      </div>
+      <div class="hero-ribbon" aria-label="Core product capabilities">
+        <div class="shell"><span>Searchable Timeline</span><i></i><span>Exact API Capture</span><i></i><span>Linked Process Views</span><i></i><span>Personal Agent Analytics</span><i></i><span>Harness &amp; Memory</span></div>
+      </div>
+    </section>
+
+    <section class="tour section" id="tour" aria-labelledby="tour-title">
+      <div class="shell tour-layout">
+        <header class="section-copy tour-copy">
+          <p class="eyebrow"><span></span> 55-second product tour</p>
+          <h2 id="tour-title">From “where was that session?” to the exact request.</h2>
+          <p>The tour uses the extension’s real production UI with deterministic, anonymized data—not a slideshow of one screenshot.</p>
+          <ol class="tour-chapters" aria-label="Tour chapters">
+            <li><button type="button" data-tour-seek="0"><span>01</span><div><strong>Find a session</strong><small>Time, path, title</small></div></button></li>
+            <li><button type="button" data-tour-seek="7"><span>02</span><div><strong>Read the Turn</strong><small>Prompt, response, reader</small></div></button></li>
+            <li><button type="button" data-tour-seek="20"><span>03</span><div><strong>Open the process</strong><small>Messages, tools, results</small></div></button></li>
+            <li><button type="button" data-tour-seek="31"><span>04</span><div><strong>Inspect the API</strong><small>Timeline → Capture</small></div></button></li>
+            <li><button type="button" data-tour-seek="40"><span>05</span><div><strong>Understand the run</strong><small>Context, compaction, phases</small></div></button></li>
+            <li><button type="button" data-tour-seek="50"><span>06</span><div><strong>See your habits</strong><small>Rank, calendar, patterns</small></div></button></li>
+          </ol>
+        </header>
+        <div class="tour-player" data-tour-player>
+          <div class="demo-window tour-window">
+            <div class="window-bar"><span></span><span></span><span></span><strong>Trajectory Visualizer · Full tour</strong><small>Real UI</small></div>
+            <video muted playsinline preload="metadata" data-tour-video poster="./assets/shots/views-overview-light.png" aria-label="Full product tour of Coding Agent Trajectory Visualizer">
+              <source data-tour-source="webm" src="./assets/demo/trajectory-visualizer-tour-light.webm" type="video/webm">
+              <source data-tour-source="mp4" src="./assets/demo/trajectory-visualizer-tour-light.mp4" type="video/mp4">
+            </video>
+            <div class="tour-poster" data-tour-poster hidden><img data-theme-src-light="./assets/shots/views-overview-light.png" data-theme-src-dark="./assets/shots/views-overview-dark.png" src="./assets/shots/views-overview-light.png" alt="Views overview from the extension"><p>Play the tour to watch real nested interactions.</p></div>
+            <button class="tour-play" type="button" data-tour-toggle aria-label="Play full product tour"><span aria-hidden="true">▶</span></button>
+            <div class="tour-progress" aria-hidden="true"><i data-tour-progress></i></div>
+          </div>
+          <div class="demo-caption"><span data-tour-time>00:00</span><p data-tour-caption>Find sessions by exact time, title, or project path.</p><button type="button" data-tour-replay>Replay</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-intro section" id="features" aria-labelledby="features-title">
+      <div class="shell intro-grid">
+        <p class="eyebrow"><span></span> Five main features</p>
+        <h2 id="features-title">Start from the question you need answered.</h2>
+        <p>Each live demo opens the actual extension DOM. Pause it, click inside, or replay the guided path.</p>
+      </div>
+    </section>
+
+    <section class="feature-story recover-story" id="recover">
+      <div class="shell story-grid">
+        <div class="story-copy">
+          <span class="story-number">01</span>
+          <p class="story-kicker">Recover &amp; Read</p>
+          <h2>Stop losing useful answers to terminal scrollback.</h2>
+          <p>Find a session by time or path, then open only the Turn you need. Prompt and Final Response come first; the full process stays one click deeper.</p>
+          <ul class="story-points"><li>Search prompts, responses, tools, paths, and cues</li><li>Read long text full screen and copy it cleanly</li><li>Resume or export without hunting for a session id</li></ul>
+        </div>
+        <div class="live-demo recover-live" data-live-demo data-scene="timeline">
+          <div class="demo-window">
+            <div class="window-bar"><span></span><span></span><span></span><strong>Timeline · Turn reader</strong><small>Live UI</small></div>
+            <div class="recover-live-body">
+              <aside class="recover-side" data-recover-side>
+                <div class="recover-mode"><button class="is-active">Time</button><button>Path</button></div>
+                <strong>Wed, Jul 15</strong>
+                <button class="recover-session is-active"><i class="claude-dot"></i><span>Checkout retries<small>10:22 AM</small></span></button>
+                <button class="recover-session"><i class="codex-dot"></i><span>Accessible palette<small>3:42 PM</small></span></button>
+                <div class="recover-search">⌕ Search all sessions</div>
+              </aside>
+              <iframe title="Live Timeline demo" loading="lazy" data-demo-src="./assets/demo/fixtures/trajectory.html?scene=timeline" data-demo-theme-frame></iframe>
+            </div>
+          </div>
+          <div class="demo-caption"><span>LIVE</span><p data-demo-caption>Turns stay compact until you need one.</p><button type="button" data-demo-replay>Replay</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-story api-story" id="api">
+      <div class="shell story-grid reverse">
+        <div class="story-copy">
+          <span class="story-number">02</span>
+          <p class="story-kicker">Inspect the Exact Request</p>
+          <h2>See what Claude received—not only what you typed.</h2>
+          <p>Jump from an inline Timeline call to the complete API Capture: prompt assembly, system blocks, message history, tool schemas, response events, timing, and raw JSON.</p>
+          <ul class="story-points"><li>Session-global and Turn-local call numbers stay linked</li><li>Long sections page by complete message or content block</li><li>Every raw block can open in the full-screen reader</li></ul>
+        </div>
+        <div class="live-demo" data-live-demo data-scene="api">
+          <div class="demo-window">
+            <div class="window-bar"><span></span><span></span><span></span><strong>Timeline → API Capture</strong><small>Live UI</small></div>
+            <iframe title="Live API Capture demo" loading="lazy" data-demo-src="./assets/demo/fixtures/trajectory.html?scene=api" data-demo-theme-frame></iframe>
+          </div>
+          <div class="demo-caption"><span>LIVE</span><p data-demo-caption>Open the captured call from its exact Timeline step.</p><button type="button" data-demo-replay>Replay</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-story views-story" id="views">
+      <div class="shell story-grid">
+        <div class="story-copy">
+          <span class="story-number">03</span>
+          <p class="story-kicker">Understand the Run</p>
+          <h2>One playhead. Every process lens.</h2>
+          <p>Move or shrink the Overview window and Context, Prompt Workload, Tool Use, transitions, compaction, and Phase Map all follow the same selected part of the run.</p>
+          <ul class="story-points"><li>Compare steps driven with context added correctly</li><li>Inspect Summary After Compaction and exact messages kept</li><li>Jump any prompt, tool group, phase, or failure back to Timeline</li></ul>
+        </div>
+        <div class="live-demo" data-live-demo data-scene="views">
+          <div class="demo-window">
+            <div class="window-bar"><span></span><span></span><span></span><strong>Views · Linked analysis</strong><small>Live UI</small></div>
+            <iframe title="Live Views analysis demo" loading="lazy" data-demo-src="./assets/demo/fixtures/trajectory.html?scene=views" data-demo-theme-frame></iframe>
+          </div>
+          <div class="demo-caption"><span>LIVE</span><p data-demo-caption>Shrink the Overview window and every panel follows.</p><button type="button" data-demo-replay>Replay</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-story dashboard-story" id="dashboard">
+      <div class="shell story-grid reverse">
+        <div class="story-copy">
+          <span class="story-number">04</span>
+          <p class="story-kicker">See Your Agent Habits</p>
+          <h2>Your personal coding-agent wrapped.</h2>
+          <p>Runtime Rank, Achievements, Calendar, prompt hours, frequent words, latency, and Claude Code vs Codex turn local session history into a useful—and fun—usage recap.</p>
+          <ul class="story-points"><li>Open every session from a selected calendar day</li><li>Copy Resume Args with one click</li><li>All metrics are computed locally with no extra API cost</li></ul>
+        </div>
+        <div class="live-demo" data-live-demo data-scene="dashboard" data-demo-fixture="dashboard">
+          <div class="demo-window">
+            <div class="window-bar"><span></span><span></span><span></span><strong>Coding Agent Dashboard</strong><small>Live UI</small></div>
+            <iframe title="Live coding-agent Dashboard demo" loading="lazy" data-demo-src="./assets/demo/fixtures/dashboard.html?scene=dashboard" data-demo-theme-frame></iframe>
+          </div>
+          <div class="demo-caption"><span>LIVE</span><p data-demo-caption>Runtime Rank grows with recorded agent work time.</p><button type="button" data-demo-replay>Replay</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-story harness-story" id="harness">
+      <div class="shell story-grid">
+        <div class="story-copy">
+          <span class="story-number">05</span>
+          <p class="story-kicker">Agent Harness &amp; Memory</p>
+          <h2>See the context around the agent, not just its messages.</h2>
+          <p>Inspect Session or global Memory, Skills, Hooks, MCP servers, Tool Schemas, and Sub-agents in one readable interface—then preview or edit the source.</p>
+          <ul class="story-points"><li>Understand what shaped this specific run</li><li>Review global setup without opening folders of Markdown</li><li>Search, paginate, reset, preview, or open in the editor</li></ul>
+        </div>
+        <div class="harness-visual">
+          <button class="media-button" type="button" data-lightbox data-theme-src-light="./assets/shots/session-harness-light.png" data-theme-src-dark="./assets/shots/session-harness-dark.png" data-lightbox-alt="Session Harness overview showing Memory, Skills, Hooks, MCP, tools, subagents, compaction, and verification commands">
+            <img data-theme-src-light="./assets/shots/session-harness-light.png" data-theme-src-dark="./assets/shots/session-harness-dark.png" src="./assets/shots/session-harness-light.png" alt="Session Harness overview with Memory, Skills, Hooks, MCP, tools, and Subagents" loading="lazy">
+            <span>Open full size</span>
+          </button>
+          <div class="harness-thumb">
+            <img data-theme-src-light="./assets/shots/agent-setup-skills-light.png" data-theme-src-dark="./assets/shots/agent-setup-skills-dark.png" src="./assets/shots/agent-setup-skills-light.png" alt="Agent Setup skill preview" loading="lazy">
+            <p><strong>Session Harness</strong> explains this run. <strong>Agent Setup</strong> organizes reusable context across projects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="library section" id="library" aria-labelledby="library-title">
+      <div class="shell">
+        <header class="library-heading">
+          <div><p class="eyebrow"><span></span> Feature library</p><h2 id="library-title">The rest of the workflow, without the long manual.</h2></div>
+          <p>Each compact group uses real extension screenshots. The short labels show what is present; click any image for full size.</p>
+        </header>
+
+        <div class="library-grid">
+          <article class="library-card library-find">
+            <div class="library-card-head"><span>01</span><div><h3>Find &amp; manage sessions</h3><p>Recover work by the cue you actually remember.</p></div></div>
+            <div class="library-finder-shot" aria-label="Session discovery UI preview">
+              <div class="finder-shot-top"><button class="is-active">By time</button><button>By path</button><span>⌕ Search</span></div>
+              <div class="finder-shot-tree"><p>▾ July 2026 <b>9</b></p><p>　▾ Wed, Jul 15 <b>3</b></p><div><i class="claude-dot"></i><strong>Make checkout retries observable</strong><small>10:22 AM · Live</small></div><p>▾ D:/work/checkout-studio <b>7</b></p></div>
+              <div class="finder-shot-actions"><span>Session file location</span><button>Copy Resume Args</button><button>Export</button></div>
+            </div>
+            <div class="feature-chips"><span>Time + path</span><span>Global search</span><span>Titles</span><span>Live refresh</span><span>Multi-day</span><span>Resume</span><span>Export</span><span>Subagents</span></div>
+          </article>
+
+          <article class="library-card">
+            <div class="library-card-head"><span>02</span><div><h3>Timeline &amp; process</h3><p>Read the answer first; open the evidence when needed.</p></div></div>
+            <button class="library-media" type="button" data-lightbox data-theme-src-light="./assets/shots/timeline-turn-light.png" data-theme-src-dark="./assets/shots/timeline-turn-dark.png" data-lightbox-alt="Expanded Timeline Turn with prompt, Agent process, and Final Response">
+              <img data-theme-src-light="./assets/shots/timeline-turn-light.png" data-theme-src-dark="./assets/shots/timeline-turn-dark.png" src="./assets/shots/timeline-turn-light.png" alt="Expanded Timeline Turn" loading="lazy">
+            </button>
+            <div class="feature-chips"><span>Prompt + final</span><span>Agent process</span><span>Work groups</span><span>Tool result</span><span>Raw input</span><span>Full-screen + copy</span><span>Date/search</span><span>Paging</span></div>
+          </article>
+
+          <article class="library-card">
+            <div class="library-card-head"><span>03</span><div><h3>API evidence</h3><p>Inspect full request assembly without one endless page.</p></div></div>
+            <div class="library-media-pair">
+              <button class="library-media" type="button" data-lightbox data-theme-src-light="./assets/shots/api-call-light.png" data-theme-src-dark="./assets/shots/api-call-dark.png" data-lightbox-alt="Complete paged API Call"><img data-theme-src-light="./assets/shots/api-call-light.png" data-theme-src-dark="./assets/shots/api-call-dark.png" src="./assets/shots/api-call-light.png" alt="Complete paged API Call" loading="lazy"></button>
+              <button class="library-media" type="button" data-lightbox data-theme-src-light="./assets/shots/system-prompt-diff-light.png" data-theme-src-dark="./assets/shots/system-prompt-diff-dark.png" data-lightbox-alt="System Prompt version diff"><img data-theme-src-light="./assets/shots/system-prompt-diff-light.png" data-theme-src-dark="./assets/shots/system-prompt-diff-dark.png" src="./assets/shots/system-prompt-diff-light.png" alt="System Prompt version diff" loading="lazy"></button>
+            </div>
+            <div class="feature-chips"><span>Prompt assembly</span><span>Params + TTFT</span><span>Messages</span><span>Response events</span><span>Per-block reader</span><span>Raw JSON</span><span>Prompt diff</span><span>Tool schemas</span></div>
+          </article>
+
+          <article class="library-card library-views">
+            <div class="library-card-head"><span>04</span><div><h3>Views</h3><p>Context, workload, tools, and phases in one window.</p></div></div>
+            <button class="library-media natural-media" type="button" data-lightbox data-theme-src-light="./assets/shots/views-context-light.png" data-theme-src-dark="./assets/shots/views-context-dark.png" data-lightbox-alt="Views Context and Prompt Workload panels"><img data-theme-src-light="./assets/shots/views-context-light.png" data-theme-src-dark="./assets/shots/views-context-dark.png" src="./assets/shots/views-context-light.png" alt="Views Context and Prompt Workload" loading="lazy"></button>
+            <div class="views-strip">
+              <button type="button" data-lightbox data-theme-src-light="./assets/shots/views-tool-use-light.png" data-theme-src-dark="./assets/shots/views-tool-use-dark.png" data-lightbox-alt="Tool Use history and common next-tool patterns"><img data-theme-src-light="./assets/shots/views-tool-use-light.png" data-theme-src-dark="./assets/shots/views-tool-use-dark.png" src="./assets/shots/views-tool-use-light.png" alt="Tool Use history" loading="lazy"></button>
+              <button type="button" data-lightbox data-theme-src-light="./assets/shots/views-phase-map-light.png" data-theme-src-dark="./assets/shots/views-phase-map-dark.png" data-lightbox-alt="Explore, Implement, and Verify Phase Map"><img data-theme-src-light="./assets/shots/views-phase-map-light.png" data-theme-src-dark="./assets/shots/views-phase-map-dark.png" src="./assets/shots/views-phase-map-light.png" alt="Phase Map" loading="lazy"></button>
+            </div>
+            <div class="feature-chips"><span>Play + scrub</span><span>Window</span><span>Context curve</span><span>Workload Both</span><span>Prompt jump</span><span>Compaction detail</span><span>Tool transitions</span><span>Errors + phases</span></div>
+          </article>
+
+          <article class="library-card">
+            <div class="library-card-head"><span>05</span><div><h3>Personal analytics</h3><p>A useful local recap of how you work with agents.</p></div></div>
+            <div class="library-media-pair">
+              <button class="library-media" type="button" data-lightbox data-theme-src-light="./assets/shots/dashboard-calendar-light.png" data-theme-src-dark="./assets/shots/dashboard-calendar-dark.png" data-lightbox-alt="Dashboard Calendar and session list"><img data-theme-src-light="./assets/shots/dashboard-calendar-light.png" data-theme-src-dark="./assets/shots/dashboard-calendar-dark.png" src="./assets/shots/dashboard-calendar-light.png" alt="Dashboard Calendar" loading="lazy"></button>
+              <button class="library-media" type="button" data-lightbox data-theme-src-light="./assets/shots/dashboard-habits-light.png" data-theme-src-dark="./assets/shots/dashboard-habits-dark.png" data-lightbox-alt="Prompt habits and Frequent Words"><img data-theme-src-light="./assets/shots/dashboard-habits-light.png" data-theme-src-dark="./assets/shots/dashboard-habits-dark.png" src="./assets/shots/dashboard-habits-light.png" alt="Prompt habits and Frequent Words" loading="lazy"></button>
+            </div>
+            <div class="feature-chips"><span>Runtime Rank</span><span>Achievements</span><span>Calendar</span><span>Habits</span><span>Frequent words</span><span>Claude vs Codex</span><span>Turn wait</span><span>TTFT</span></div>
+          </article>
+
+          <article class="library-card">
+            <div class="library-card-head"><span>06</span><div><h3>More workflows</h3><p>Compare, replay, and inspect the setup behind the run.</p></div></div>
+            <div class="workflow-grid">
+              <button type="button" data-lightbox data-theme-src-light="./assets/shots/compare-light.png" data-theme-src-dark="./assets/shots/compare-dark.png" data-lightbox-alt="Compare Claude Code and Codex trajectories"><img data-theme-src-light="./assets/shots/compare-light.png" data-theme-src-dark="./assets/shots/compare-dark.png" src="./assets/shots/compare-light.png" alt="Compare trajectories" loading="lazy"><span>Compare</span></button>
+              <button type="button" data-lightbox data-theme-src-light="./assets/shots/replay-light.png" data-theme-src-dark="./assets/shots/replay-dark.png" data-lightbox-alt="Replay a coding-agent session"><img data-theme-src-light="./assets/shots/replay-light.png" data-theme-src-dark="./assets/shots/replay-dark.png" src="./assets/shots/replay-light.png" alt="Replay a session" loading="lazy"><span>Replay</span></button>
+              <button type="button" data-lightbox data-theme-src-light="./assets/shots/agent-setup-memory-light.png" data-theme-src-dark="./assets/shots/agent-setup-memory-dark.png" data-lightbox-alt="Agent Setup Memory library"><img data-theme-src-light="./assets/shots/agent-setup-memory-light.png" data-theme-src-dark="./assets/shots/agent-setup-memory-dark.png" src="./assets/shots/agent-setup-memory-light.png" alt="Agent Setup Memory" loading="lazy"><span>Memory</span></button>
+            </div>
+            <div class="feature-chips"><span>Compare agents</span><span>Replay</span><span>Session Harness</span><span>Session Memory</span><span>Agent Setup</span><span>Skills</span><span>Hooks + MCP</span><span>Preview / edit</span></div>
+          </article>
+        </div>
+
+        <p class="library-note"><strong>Compaction, clarified:</strong> “Summary After Compaction” is the readable replacement for older history. “Exact Messages Kept After Compaction” are original messages carried forward verbatim, outside that summary.</p>
+      </div>
+    </section>
+
+    <section class="privacy-band">
+      <div class="shell privacy-grid"><div><span class="privacy-mark">⌂</span><div><p class="eyebrow"><span></span> Local-first by design</p><h2>Your sessions are analyzed where they already live.</h2></div></div><p>Timeline, Views, Dashboard, Memory, and Harness read local session files. Optional Claude API capture uses a local proxy; it is off until you enable it.</p></div>
+    </section>
+
+    <section class="cta section" id="install">
+      <div class="shell cta-card">
+        <div><p class="eyebrow"><span></span> Free VS Code extension</p><h2>Make the next long agent run inspectable.</h2><p>Install, open Trajectory Explorer, and select any existing Claude Code or Codex session.</p></div>
+        <div class="cta-actions"><a class="button primary" href="https://marketplace.visualstudio.com/items?itemName=wuwendyy.trajectory-viewer" target="_blank" rel="noopener">Install from Marketplace ↗</a><code>ext install wuwendyy.trajectory-viewer</code></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Trajectory Visualizer</span></a><p>Coding Agent Trajectory Visualizer · Claude Code + Codex · Local-first</p><nav aria-label="Footer navigation"><a href="#tour">Tour</a><a href="#library">Features</a><a href="https://marketplace.visualstudio.com/items?itemName=wuwendyy.trajectory-viewer" target="_blank" rel="noopener">Marketplace ↗</a></nav></div>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightbox-title">
+    <div class="lightbox-bar"><span id="lightbox-title">Product view</span><button type="button" data-lightbox-close aria-label="Close full-size image">×</button></div>
+    <div class="lightbox-body"><img data-lightbox-image alt=""></div>
+  </dialog>
+
+  <script src="./script.js"></script>
+</body>
+</html>

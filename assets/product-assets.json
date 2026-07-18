@@ -1,0 +1,549 @@
+{
+  "generatedAt": "2026-07-18T08:24:33.425Z",
+  "source": "Interactive fixtures rendered by the extension production UI",
+  "command": "node scripts/capture-product-assets.js",
+  "assets": [
+    {
+      "file": "shots/timeline-session-light.png",
+      "fixture": "trajectory",
+      "state": "timeline-collapsed",
+      "theme": "light",
+      "width": 1184,
+      "height": 1051,
+      "selectors": [
+        "#tab-timeline .header",
+        "#tab-timeline .stats-grid",
+        "#tab-timeline .tool-breakdown",
+        "#tab-timeline .timeline-controls",
+        "#tab-timeline .day-nav",
+        ".turn-event[data-turn=\"3\"]"
+      ]
+    },
+    {
+      "file": "shots/timeline-session-dark.png",
+      "fixture": "trajectory",
+      "state": "timeline-collapsed",
+      "theme": "dark",
+      "width": 1184,
+      "height": 1051,
+      "selectors": [
+        "#tab-timeline .header",
+        "#tab-timeline .stats-grid",
+        "#tab-timeline .tool-breakdown",
+        "#tab-timeline .timeline-controls",
+        "#tab-timeline .day-nav",
+        ".turn-event[data-turn=\"3\"]"
+      ]
+    },
+    {
+      "file": "shots/timeline-turn-light.png",
+      "fixture": "trajectory",
+      "state": "timeline-expanded",
+      "theme": "light",
+      "width": 1184,
+      "height": 465,
+      "selectors": [
+        ".turn-event[data-turn=\"3\"]"
+      ]
+    },
+    {
+      "file": "shots/timeline-turn-dark.png",
+      "fixture": "trajectory",
+      "state": "timeline-expanded",
+      "theme": "dark",
+      "width": 1184,
+      "height": 465,
+      "selectors": [
+        ".turn-event[data-turn=\"3\"]"
+      ]
+    },
+    {
+      "file": "shots/timeline-process-light.png",
+      "fixture": "trajectory",
+      "state": "timeline-process",
+      "theme": "light",
+      "width": 1154,
+      "height": 349,
+      "selectors": [
+        ".turn-event[data-turn=\"3\"] .process-group"
+      ]
+    },
+    {
+      "file": "shots/timeline-process-dark.png",
+      "fixture": "trajectory",
+      "state": "timeline-process",
+      "theme": "dark",
+      "width": 1154,
+      "height": 349,
+      "selectors": [
+        ".turn-event[data-turn=\"3\"] .process-group"
+      ]
+    },
+    {
+      "file": "shots/timeline-tool-light.png",
+      "fixture": "trajectory",
+      "state": "timeline-tool",
+      "theme": "light",
+      "width": 1108,
+      "height": 980,
+      "selectors": [
+        ".turn-event[data-turn=\"3\"] .tool-use-block"
+      ]
+    },
+    {
+      "file": "shots/timeline-tool-dark.png",
+      "fixture": "trajectory",
+      "state": "timeline-tool",
+      "theme": "dark",
+      "width": 1108,
+      "height": 980,
+      "selectors": [
+        ".turn-event[data-turn=\"3\"] .tool-use-block"
+      ]
+    },
+    {
+      "file": "shots/api-call-light.png",
+      "fixture": "trajectory",
+      "state": "api-full",
+      "theme": "light",
+      "width": 1162,
+      "height": 765,
+      "selectors": [
+        "[data-api-call-index=\"6\"]"
+      ]
+    },
+    {
+      "file": "shots/api-call-dark.png",
+      "fixture": "trajectory",
+      "state": "api-full",
+      "theme": "dark",
+      "width": 1162,
+      "height": 765,
+      "selectors": [
+        "[data-api-call-index=\"6\"]"
+      ]
+    },
+    {
+      "file": "shots/api-raw-light.png",
+      "fixture": "trajectory",
+      "state": "api-raw",
+      "theme": "light",
+      "width": 1162,
+      "height": 836,
+      "selectors": [
+        "[data-api-call-index=\"6\"]"
+      ]
+    },
+    {
+      "file": "shots/api-raw-dark.png",
+      "fixture": "trajectory",
+      "state": "api-raw",
+      "theme": "dark",
+      "width": 1162,
+      "height": 836,
+      "selectors": [
+        "[data-api-call-index=\"6\"]"
+      ]
+    },
+    {
+      "file": "shots/views-overview-light.png",
+      "fixture": "trajectory",
+      "state": "views-context",
+      "theme": "light",
+      "width": 1184,
+      "height": 1111,
+      "selectors": [
+        "#vg-root"
+      ]
+    },
+    {
+      "file": "shots/views-overview-dark.png",
+      "fixture": "trajectory",
+      "state": "views-context",
+      "theme": "dark",
+      "width": 1184,
+      "height": 1111,
+      "selectors": [
+        "#vg-root"
+      ]
+    },
+    {
+      "file": "shots/views-context-light.png",
+      "fixture": "trajectory",
+      "state": "views-context",
+      "theme": "light",
+      "width": 1184,
+      "height": 503,
+      "selectors": [
+        "#vg-root .vg-overview",
+        "#vg-root .vg-grid > .vg-panel:first-child"
+      ]
+    },
+    {
+      "file": "shots/views-context-dark.png",
+      "fixture": "trajectory",
+      "state": "views-context",
+      "theme": "dark",
+      "width": 1184,
+      "height": 503,
+      "selectors": [
+        "#vg-root .vg-overview",
+        "#vg-root .vg-grid > .vg-panel:first-child"
+      ]
+    },
+    {
+      "file": "shots/views-tool-use-light.png",
+      "fixture": "trajectory",
+      "state": "views-tool",
+      "theme": "light",
+      "width": 1184,
+      "height": 288,
+      "selectors": [
+        "#vg-root .vg-grid > .vg-panel:nth-child(3)"
+      ]
+    },
+    {
+      "file": "shots/views-tool-use-dark.png",
+      "fixture": "trajectory",
+      "state": "views-tool",
+      "theme": "dark",
+      "width": 1184,
+      "height": 288,
+      "selectors": [
+        "#vg-root .vg-grid > .vg-panel:nth-child(3)"
+      ]
+    },
+    {
+      "file": "shots/views-phase-map-light.png",
+      "fixture": "trajectory",
+      "state": "views-phase",
+      "theme": "light",
+      "width": 1184,
+      "height": 225,
+      "selectors": [
+        "#vg-root .vg-grid > .vg-panel:nth-child(4)"
+      ]
+    },
+    {
+      "file": "shots/views-phase-map-dark.png",
+      "fixture": "trajectory",
+      "state": "views-phase",
+      "theme": "dark",
+      "width": 1184,
+      "height": 225,
+      "selectors": [
+        "#vg-root .vg-grid > .vg-panel:nth-child(4)"
+      ]
+    },
+    {
+      "file": "shots/views-compaction-light.png",
+      "fixture": "trajectory",
+      "state": "views-compaction",
+      "theme": "light",
+      "width": 1184,
+      "height": 688,
+      "selectors": [
+        "#vg-root .vg-grid > .vg-panel:first-child"
+      ]
+    },
+    {
+      "file": "shots/views-compaction-dark.png",
+      "fixture": "trajectory",
+      "state": "views-compaction",
+      "theme": "dark",
+      "width": 1184,
+      "height": 688,
+      "selectors": [
+        "#vg-root .vg-grid > .vg-panel:first-child"
+      ]
+    },
+    {
+      "file": "shots/session-harness-light.png",
+      "fixture": "trajectory",
+      "state": "harness-overview",
+      "theme": "light",
+      "width": 1184,
+      "height": 583,
+      "selectors": [
+        "#tab-harness .harness-session-toolbar",
+        "[data-harness-session-panel=\"overview\"].active"
+      ]
+    },
+    {
+      "file": "shots/session-harness-dark.png",
+      "fixture": "trajectory",
+      "state": "harness-overview",
+      "theme": "dark",
+      "width": 1184,
+      "height": 583,
+      "selectors": [
+        "#tab-harness .harness-session-toolbar",
+        "[data-harness-session-panel=\"overview\"].active"
+      ]
+    },
+    {
+      "file": "shots/session-subagents-light.png",
+      "fixture": "trajectory",
+      "state": "harness-subagents",
+      "theme": "light",
+      "width": 1184,
+      "height": 214,
+      "selectors": [
+        "#tab-harness .harness-session-toolbar",
+        "[data-harness-session-panel=\"subagents\"].active"
+      ]
+    },
+    {
+      "file": "shots/session-subagents-dark.png",
+      "fixture": "trajectory",
+      "state": "harness-subagents",
+      "theme": "dark",
+      "width": 1184,
+      "height": 214,
+      "selectors": [
+        "#tab-harness .harness-session-toolbar",
+        "[data-harness-session-panel=\"subagents\"].active"
+      ]
+    },
+    {
+      "file": "shots/session-memory-light.png",
+      "fixture": "trajectory",
+      "state": "memory",
+      "theme": "light",
+      "width": 1184,
+      "height": 232,
+      "selectors": [
+        "#tab-memory"
+      ]
+    },
+    {
+      "file": "shots/session-memory-dark.png",
+      "fixture": "trajectory",
+      "state": "memory",
+      "theme": "dark",
+      "width": 1184,
+      "height": 232,
+      "selectors": [
+        "#tab-memory"
+      ]
+    },
+    {
+      "file": "shots/system-prompt-diff-light.png",
+      "fixture": "trajectory",
+      "state": "system-diff",
+      "theme": "light",
+      "width": 1184,
+      "height": 580,
+      "selectors": [
+        "#tab-system-prompt"
+      ]
+    },
+    {
+      "file": "shots/system-prompt-diff-dark.png",
+      "fixture": "trajectory",
+      "state": "system-diff",
+      "theme": "dark",
+      "width": 1184,
+      "height": 580,
+      "selectors": [
+        "#tab-system-prompt"
+      ]
+    },
+    {
+      "file": "shots/tool-schemas-light.png",
+      "fixture": "trajectory",
+      "state": "tool-schema",
+      "theme": "light",
+      "width": 1184,
+      "height": 231,
+      "selectors": [
+        "#tab-tool-schemas"
+      ]
+    },
+    {
+      "file": "shots/tool-schemas-dark.png",
+      "fixture": "trajectory",
+      "state": "tool-schema",
+      "theme": "dark",
+      "width": 1184,
+      "height": 231,
+      "selectors": [
+        "#tab-tool-schemas"
+      ]
+    },
+    {
+      "file": "shots/compare-light.png",
+      "fixture": "trajectory",
+      "state": "compare",
+      "theme": "light",
+      "width": 1184,
+      "height": 593,
+      "selectors": [
+        "#cmp-root"
+      ]
+    },
+    {
+      "file": "shots/compare-dark.png",
+      "fixture": "trajectory",
+      "state": "compare",
+      "theme": "dark",
+      "width": 1184,
+      "height": 593,
+      "selectors": [
+        "#cmp-root"
+      ]
+    },
+    {
+      "file": "shots/replay-light.png",
+      "fixture": "trajectory",
+      "state": "replay",
+      "theme": "light",
+      "width": 1184,
+      "height": 864,
+      "selectors": [
+        "#rp-root"
+      ]
+    },
+    {
+      "file": "shots/replay-dark.png",
+      "fixture": "trajectory",
+      "state": "replay",
+      "theme": "dark",
+      "width": 1184,
+      "height": 864,
+      "selectors": [
+        "#rp-root"
+      ]
+    },
+    {
+      "file": "shots/dashboard-wrapped-light.png",
+      "fixture": "dashboard",
+      "state": "dashboard-overview",
+      "theme": "light",
+      "width": 1184,
+      "height": 945,
+      "selectors": [
+        ".dash-header",
+        "#totals-grid",
+        "#runtime-rank",
+        "#ach-grid"
+      ]
+    },
+    {
+      "file": "shots/dashboard-wrapped-dark.png",
+      "fixture": "dashboard",
+      "state": "dashboard-overview",
+      "theme": "dark",
+      "width": 1184,
+      "height": 945,
+      "selectors": [
+        ".dash-header",
+        "#totals-grid",
+        "#runtime-rank",
+        "#ach-grid"
+      ]
+    },
+    {
+      "file": "shots/dashboard-calendar-light.png",
+      "fixture": "dashboard",
+      "state": "dashboard-calendar",
+      "theme": "light",
+      "width": 1184,
+      "height": 477,
+      "selectors": [
+        "#cal-grid",
+        "#cal-detail"
+      ]
+    },
+    {
+      "file": "shots/dashboard-calendar-dark.png",
+      "fixture": "dashboard",
+      "state": "dashboard-calendar",
+      "theme": "dark",
+      "width": 1184,
+      "height": 477,
+      "selectors": [
+        "#cal-grid",
+        "#cal-detail"
+      ]
+    },
+    {
+      "file": "shots/dashboard-habits-light.png",
+      "fixture": "dashboard",
+      "state": "dashboard-habits",
+      "theme": "light",
+      "width": 1184,
+      "height": 424,
+      "selectors": [
+        "#user-cards",
+        "#hour-chart",
+        "#word-cloud"
+      ]
+    },
+    {
+      "file": "shots/dashboard-habits-dark.png",
+      "fixture": "dashboard",
+      "state": "dashboard-habits",
+      "theme": "dark",
+      "width": 1184,
+      "height": 424,
+      "selectors": [
+        "#user-cards",
+        "#hour-chart",
+        "#word-cloud"
+      ]
+    },
+    {
+      "file": "shots/agent-setup-memory-light.png",
+      "fixture": "harness",
+      "state": "agent-setup-memory-open",
+      "theme": "light",
+      "width": 1184,
+      "height": 884,
+      "selectors": [
+        ".harness-library-subnav",
+        ".harness-library > .timeline-controls",
+        "[data-harness-panel=\"memory\"].active .harness-panel-scroll > *"
+      ]
+    },
+    {
+      "file": "shots/agent-setup-memory-dark.png",
+      "fixture": "harness",
+      "state": "agent-setup-memory-open",
+      "theme": "dark",
+      "width": 1184,
+      "height": 884,
+      "selectors": [
+        ".harness-library-subnav",
+        ".harness-library > .timeline-controls",
+        "[data-harness-panel=\"memory\"].active .harness-panel-scroll > *"
+      ]
+    },
+    {
+      "file": "shots/agent-setup-skills-light.png",
+      "fixture": "harness",
+      "state": "agent-setup-skills-open",
+      "theme": "light",
+      "width": 1184,
+      "height": 800,
+      "selectors": [
+        ".harness-library-subnav",
+        ".harness-library > .timeline-controls",
+        "[data-harness-panel=\"skills\"].active .harness-panel-scroll > *"
+      ]
+    },
+    {
+      "file": "shots/agent-setup-skills-dark.png",
+      "fixture": "harness",
+      "state": "agent-setup-skills-open",
+      "theme": "dark",
+      "width": 1184,
+      "height": 800,
+      "selectors": [
+        ".harness-library-subnav",
+        ".harness-library > .timeline-controls",
+        "[data-harness-panel=\"skills\"].active .harness-panel-scroll > *"
+      ]
+    }
+  ]
+}

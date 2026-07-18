@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-07-18T08:10:40.200Z",
+  "source": "vscode-extension real renderers + anonymized deterministic data",
+  "fixtures": [
+    {
+      "file": "trajectory.html",
+      "interactive": true,
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "file": "dashboard.html",
+      "interactive": true,
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "file": "harness.html",
+      "interactive": true,
+      "themes": [
+        "light",
+        "dark"
+      ]
+    }
+  ],
+  "session": {
+    "turns": 6,
+    "captures": 18,
+    "playSteps": 28,
+    "contextWindow": 200000
+  },
+  "rebuild": "node scripts/build-product-fixtures.js"
+}
