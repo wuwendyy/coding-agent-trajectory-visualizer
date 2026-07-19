@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-18T11:23:26.685Z",
+  "generatedAt": "2026-07-19T00:22:05.866Z",
   "source": "Product demo fixtures",
   "fixtures": [
     {
@@ -31,6 +31,7 @@
     "turns": 6,
     "captures": 25,
     "playSteps": 35,
+    "viewsSteps": 296,
     "contextWindow": 200000
   },
   "rebuild": "node scripts/build-product-fixtures.js"

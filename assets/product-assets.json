@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-18T11:33:20.984Z",
+  "generatedAt": "2026-07-19T00:23:18.929Z",
   "source": "Product screenshots",
   "command": "node scripts/capture-product-assets.js",
   "assets": [
@@ -151,7 +151,7 @@
       "state": "views-context",
       "theme": "light",
       "width": 2368,
-      "height": 2276,
+      "height": 2460,
       "selectors": [
         "#vg-root"
       ]
@@ -162,7 +162,7 @@
       "state": "views-context",
       "theme": "dark",
       "width": 2368,
-      "height": 2276,
+      "height": 2460,
       "selectors": [
         "#vg-root"
       ]
@@ -173,7 +173,7 @@
       "state": "views-context",
       "theme": "light",
       "width": 2368,
-      "height": 1006,
+      "height": 1198,
       "selectors": [
         "#vg-root .vg-overview",
         "#vg-root .vg-grid > .vg-panel:first-child"
@@ -185,7 +185,7 @@
       "state": "views-context",
       "theme": "dark",
       "width": 2368,
-      "height": 1006,
+      "height": 1198,
       "selectors": [
         "#vg-root .vg-overview",
         "#vg-root .vg-grid > .vg-panel:first-child"
@@ -333,7 +333,7 @@
       "state": "system-diff",
       "theme": "light",
       "width": 2368,
-      "height": 1160,
+      "height": 1162,
       "selectors": [
         "#tab-system-prompt"
       ]
@@ -344,7 +344,7 @@
       "state": "system-diff",
       "theme": "dark",
       "width": 2368,
-      "height": 1160,
+      "height": 1162,
       "selectors": [
         "#tab-system-prompt"
       ]
@@ -377,8 +377,9 @@
       "state": "compare",
       "theme": "light",
       "width": 2368,
-      "height": 2312,
+      "height": 2644,
       "selectors": [
+        "#cmp-picker",
         "#cmp-root"
       ]
     },
@@ -388,8 +389,9 @@
       "state": "compare",
       "theme": "dark",
       "width": 2368,
-      "height": 2312,
+      "height": 2644,
       "selectors": [
+        "#cmp-picker",
         "#cmp-root"
       ]
     },

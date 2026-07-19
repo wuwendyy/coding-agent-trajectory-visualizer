@@ -111,6 +111,41 @@
     return true;
   }
 
+  function rhythmCells(grid) {
+    var used = grid && query('.vg-rused', grid);
+    var template = grid && query('.vg-rempty', grid);
+    if (!used || !template) return [];
+    var width = Number(template.getAttribute('width')) || 10;
+    var height = Number(template.getAttribute('height')) || 20;
+    var cells = [];
+    var pattern = /M([\d.]+),([\d.]+)H/g;
+    var match;
+    while ((match = pattern.exec(used.getAttribute('d') || ''))) {
+      cells.push({ x: Number(match[1]) - 3 + width / 2, y: Number(match[2]) + height / 2 });
+    }
+    return cells.sort(function (a, b) { return a.x - b.x || a.y - b.y; });
+  }
+
+  async function clickSvgPoint(svg, point, waitMs) {
+    if (!svg || !point) return false;
+    var rect = svg.getBoundingClientRect();
+    var box = svg.viewBox && svg.viewBox.baseVal;
+    var viewWidth = box && box.width || Number(svg.getAttribute('width')) || rect.width;
+    var viewHeight = box && box.height || Number(svg.getAttribute('height')) || rect.height;
+    var clientX = rect.left + (point.x - (box && box.x || 0)) / viewWidth * rect.width;
+    var clientY = rect.top + (point.y - (box && box.y || 0)) / viewHeight * rect.height;
+    cursor.style.left = Math.max(10, Math.min(innerWidth - 22, clientX)) + 'px';
+    cursor.style.top = Math.max(10, Math.min(innerHeight - 24, clientY)) + 'px';
+    cursor.classList.add('is-visible');
+    await new Promise(function (resolve) { setTimeout(resolve, 470); });
+    svg.classList.add('trajectory-demo-target');
+    cursor.classList.remove('is-clicking'); void cursor.offsetWidth; cursor.classList.add('is-clicking');
+    svg.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: clientX, clientY: clientY, view: window }));
+    setTimeout(function () { svg.classList.remove('trajectory-demo-target'); }, 620);
+    await new Promise(function (resolve) { setTimeout(resolve, waitMs == null ? 180 : waitMs); });
+    return true;
+  }
+
   async function clickTab(tab) {
     var button = query('.tab-btn[data-tab="' + tab + '"]');
     if (!button) return false;
@@ -186,7 +221,7 @@
 
   async function prepareViews() {
     await clickTab('views');
-    var root = await waitFor(function () { return query('#views-root [data-vg="scrub"]') ? query('#views-root') : null; }, 5000);
+    var root = await waitFor(function () { return query('#vg-root [data-vg="scrub"]') ? query('#vg-root') : null; }, 5000);
     if (!root) root = query('#tab-views');
     return root;
   }
@@ -231,13 +266,16 @@
       } else {
         await focusElement(call, 'start');
       }
-    } else if (state === 'views-context' || state === 'views-tool' || state === 'views-phase' || state === 'views-compaction') {
+    } else if (state === 'views-overview' || state === 'views-context' || state === 'views-tool' || state === 'views-phase' || state === 'views-compaction') {
       var root = await prepareViews();
       var scrub = query('[data-vg="scrub"]', root);
       var focusSize = query('[data-vg="focusSize"]', root);
       setRange(scrub, state === 'views-context' ? 16 : Number(scrub && scrub.max || 23));
-      setRange(focusSize, state === 'views-context' || state === 'views-compaction' ? 3 : Number(focusSize && focusSize.max || 6));
-      if (state === 'views-context') {
+      setRange(focusSize, state === 'views-overview' ? Number(focusSize && focusSize.max || 6) : (state === 'views-context' || state === 'views-compaction' ? 3 : Number(focusSize && focusSize.max || 6)));
+      if (state === 'views-overview') {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        await new Promise(function (resolve) { setTimeout(resolve, 90); });
+      } else if (state === 'views-context') {
         var both = query('[data-vg="miniBoth"]', root); if (both) both.click();
         await focusElement(queryAll('.vg-panel', root)[0], 'start');
       } else if (state === 'views-tool') {
@@ -277,13 +315,16 @@
       await focusElement(replay, 'start');
     } else if (state === 'compare') {
       await clickTab('compare');
-      var compare = await waitFor(function () { return query('#cmp-root .cmp-shell') || query('#cmp-root'); }, 4000);
-      var compareScrub = query('#cmp-root [data-cmp="scrub"]');
+      var pickerTrigger = await waitFor(function () { return query('#cmp-picker [data-cmp-picker="toggle"]'); }, 4000);
+      if (pickerTrigger) pickerTrigger.click();
+      var sessionOption = await waitFor(function () { return query('#cmp-picker [data-cmp-session-index="0"]'); }, 4000);
+      if (sessionOption) sessionOption.click();
+      var compareScrub = await waitFor(function () { return query('#cmp-root [data-cmp="scrub"]'); }, 4000);
       if (compareScrub) {
         compareScrub.value = '64';
         compareScrub.dispatchEvent(new Event('input', { bubbles: true }));
       }
-      await focusElement(compare, 'start');
+      await focusElement(query('#tab-compare'), 'start');
     } else if (state === 'system-diff') {
       await clickTab('capture');
       var systemTab = query('[data-capture-view="system-prompt"]'); if (systemTab) systemTab.click();
@@ -401,26 +442,66 @@
 
   async function viewsLoop(run) {
     var root = await prepareViews();
+    document.documentElement.setAttribute('data-demo-tool-clicks', '0');
+    document.documentElement.setAttribute('data-demo-phase-clicks', '0');
+    document.documentElement.setAttribute('data-demo-compaction-opened', 'false');
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    announce('views', 'overview', 'Start at the top: one Overview controls every process lens below.');
+    if (!await sleep(520, run)) return;
+    var scrub = query('[data-vg="scrub"]', root);
+    var focusSize = query('[data-vg="focusSize"]', root);
+    var focusMax = Math.max(3, Number(focusSize && focusSize.max || 6));
     announce('views', 'window', 'Shrink the Overview window and every analysis panel follows it.');
-    setRange(query('[data-vg="scrub"]', root), 16);
-    await clickElement(query('[data-vg="focusSize"]', root), { block: 'start', wait: 120 });
-    setRange(query('[data-vg="focusSize"]', root), 3);
-    if (!await sleep(1250, run)) return;
+    setRange(scrub, Math.max(1, Math.round(Number(scrub && scrub.max || 23) * .72)));
+    if (focusSize) {
+      await moveCursor(focusSize);
+      focusSize.classList.add('trajectory-demo-target');
+      cursor.classList.remove('is-clicking'); void cursor.offsetWidth; cursor.classList.add('is-clicking');
+      setRange(focusSize, focusMax);
+      if (!await sleep(180, run)) return;
+      setRange(focusSize, Math.max(4, focusMax - 1));
+      if (!await sleep(220, run)) return;
+      setRange(focusSize, 3);
+      setTimeout(function () { focusSize.classList.remove('trajectory-demo-target'); }, 520);
+    }
+    if (!await sleep(430, run)) return;
     announce('views', 'both', 'Compare steps driven with context added in the same prompt workload chart.');
-    await clickElement(query('[data-vg="miniBoth"]', root), { block: 'center', wait: 500 });
-    if (!await sleep(1150, run)) return;
+    await clickElement(query('[data-vg="miniBoth"]', root), { block: 'center', wait: 260 });
+    if (!await sleep(420, run)) return;
     var compact = query('[data-vg="compactList"] [data-compaction-id]', root);
     if (compact) {
       announce('views', 'compaction', 'Open a compaction to read its retained summary.');
-      await clickElement(compact, { block: 'center', wait: 850 });
-      if (!await sleep(1300, run)) return;
+      if (await clickElement(compact, { block: 'center', wait: 300 })) document.documentElement.setAttribute('data-demo-compaction-opened', 'true');
+      if (!await sleep(430, run)) return;
     }
-    var phase = query('.vg-segbar [data-jump]', root);
-    if (phase) {
-      announce('views', 'phase', 'Tool history and phase map share the same selected step.');
-      await clickElement(phase, { block: 'center', wait: 550 });
+    var panels = queryAll('.vg-panel', root);
+    var toolPanel = panels[1];
+    if (toolPanel) {
+      announce('views', 'tool-use', 'Click different Tool Use cells to move the shared playhead instantly.');
+      await focusElement(toolPanel, 'start');
+      var rhythmGrid = query('[data-rhythm-grid]', root);
+      var toolCells = rhythmCells(rhythmGrid);
+      if (toolCells.length) {
+        var toolClicks = 0;
+        if (await clickSvgPoint(rhythmGrid, toolCells[0], 180)) toolClicks++;
+        if (await clickSvgPoint(rhythmGrid, toolCells[toolCells.length - 1], 180)) toolClicks++;
+        document.documentElement.setAttribute('data-demo-tool-clicks', String(toolClicks));
+      }
     }
-    if (!await sleep(1050, run)) return;
+    if (!await sleep(220, run)) return;
+    var phasePanel = panels[2];
+    if (phasePanel) {
+      announce('views', 'phase', 'Click different Phase Map blocks; every panel follows the selected step.');
+      await focusElement(phasePanel, 'start');
+      var phaseJumps = queryAll('.vg-segbar [data-jump]', root);
+      if (phaseJumps.length) {
+        var phaseClicks = 0;
+        if (await clickElement(phaseJumps[Math.min(phaseJumps.length - 1, 1)], { focus: false, wait: 180 })) phaseClicks++;
+        if (await clickElement(phaseJumps[Math.max(0, phaseJumps.length - 2)], { focus: false, wait: 180 })) phaseClicks++;
+        document.documentElement.setAttribute('data-demo-phase-clicks', String(phaseClicks));
+      }
+    }
+    if (!await sleep(260, run)) return;
     finish(run, 'views', 'Linked Views demo complete.');
   }
 
@@ -478,7 +559,7 @@
       timeline: 'timeline-collapsed',
       process: 'timeline-process',
       api: 'timeline-api-call',
-      views: 'views-context'
+      views: 'views-overview'
     })[scene];
     if (desiredState && document.documentElement.getAttribute('data-demo-state-ready') !== desiredState) {
       await prepareState(desiredState);

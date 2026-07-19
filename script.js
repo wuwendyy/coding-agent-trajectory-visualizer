@@ -280,7 +280,6 @@
   var tourProgress = document.querySelector('[data-tour-progress]');
   var tourTime = document.querySelector('[data-tour-time]');
   var tourCaption = document.querySelector('[data-tour-caption]');
-  var tourPoster = document.querySelector('[data-tour-poster]');
   var selectedTourChapter = null;
   var tourSegmentEnd = null;
   var tourChapters = [
@@ -288,7 +287,7 @@
     { start: 7, caption: 'Open one Turn: prompt and Final Response appear first.' },
     { start: 20, caption: 'Reveal Agent process, tool input, raw JSON, and tool result.' },
     { start: 31, caption: 'Jump from the Timeline call to complete, paged API evidence.' },
-    { start: 40, caption: 'Move one window through context, compaction, tools, and phases.' },
+    { start: 40, caption: 'Resize the Overview window, then jump through Tool Use and Phase Map.' },
     { start: 50, caption: 'Finish with your local Runtime Rank, Calendar, and habits.' }
   ];
 
@@ -362,11 +361,9 @@
     tourVideo.addEventListener('ended', function () { setTourPlaying(false); updateTour(); });
     tourVideo.addEventListener('canplay', function () {
       tourVideo.hidden = false;
-      if (tourPoster) tourPoster.hidden = true;
     });
     tourVideo.addEventListener('error', function () {
-      tourVideo.hidden = true;
-      if (tourPoster) tourPoster.hidden = false;
+      setTourPlaying(false);
     }, true);
     tourVideo.addEventListener('click', function () {
       if (tourVideo.paused) playTour(); else tourVideo.pause();
