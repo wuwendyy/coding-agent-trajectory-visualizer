@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-18T23:48:20.612Z",
+  "generatedAt": "2026-07-19T20:08:29.774Z",
   "id": "capture-toggle",
   "durationSeconds": 7,
   "fps": 15,
@@ -12,22 +12,22 @@
       "theme": "light",
       "webm": {
         "path": "assets/demo/api-capture-toggle-light.webm",
-        "bytes": 87011
+        "bytes": 87798
       },
       "mp4": {
         "path": "assets/demo/api-capture-toggle-light.mp4",
-        "bytes": 111580
+        "bytes": 115244
       }
     },
     {
       "theme": "dark",
       "webm": {
         "path": "assets/demo/api-capture-toggle-dark.webm",
-        "bytes": 81553
+        "bytes": 81179
       },
       "mp4": {
         "path": "assets/demo/api-capture-toggle-dark.mp4",
-        "bytes": 112512
+        "bytes": 112483
       }
     }
   ]

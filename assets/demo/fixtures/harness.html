@@ -80,11 +80,11 @@
     --message-border: #3f424a;
     --message-text-bg: #2a2c31;
     --message-text-border: #4a4d55;
-    --block-bg: #37373b;
-    --block-header: #3e3e43;
+    --block-bg: #303238;
+    --block-header: #363941;
     --block-border: #545861;
-    --code-bg: #313135;
-    --api-call-header: #3a3a3f;
+    --code-bg: #292b31;
+    --api-call-header: #30343b;
     --api-call-border: #5a735e;
     --process-bg: #24262b;
     --process-border: #3f424a;
@@ -476,6 +476,47 @@ body.vscode-light .stat-value {
 
 .control-btn:hover {
     background: color-mix(in srgb, var(--button-bg) 80%, var(--fg-secondary));
+}
+
+/* One compact, icon-only control for restoring an entire tab/section. Search
+   clear and replay restart deliberately keep their own distinct controls. */
+.control-btn.reset-view-btn,
+.timeline-controls .control-btn.reset-view-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
+    padding: 0;
+    border-color: transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--fg-secondary);
+}
+
+.control-btn.reset-view-btn:hover,
+.timeline-controls .control-btn.reset-view-btn:hover {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--button-bg) 72%, var(--fg-secondary));
+    color: var(--fg-primary);
+}
+
+.control-btn.reset-view-btn:focus-visible,
+.timeline-controls .control-btn.reset-view-btn:focus-visible {
+    border-color: transparent;
+    outline: 1px solid var(--blue);
+    outline-offset: 1px;
+}
+
+.reset-view-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
 }
 
 .control-btn.active {
@@ -1614,7 +1655,7 @@ body.vscode-light .search-scope-btn.active {
     border-radius: 6px;
     background: var(--code-bg);
     color: var(--fg-primary);
-    font-family: var(--vscode-editor-font-family, 'Consolas', monospace);
+    font-family: var(--vscode-font-family, system-ui, sans-serif);
     font-size: var(--vscode-font-size, 13px);
     line-height: 1.45;
     white-space: pre-wrap;
@@ -1656,6 +1697,17 @@ body.vscode-light .search-scope-btn.active {
 .capture-pager-note code,
 .capture-count-note code {
     color: var(--fg-primary);
+    padding: 1px 4px;
+    border: 1px solid var(--block-border);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--fg-secondary) 9%, var(--bg-raised));
+}
+
+body.vscode-light .capture-pager-note code,
+body.vscode-light .capture-count-note code {
+    color: #39414d;
+    border-color: #d7dce4;
+    background: #eef1f5;
 }
 
 .capture-count-note {
@@ -1702,7 +1754,8 @@ body.vscode-light .search-scope-btn.active {
 .capture-fidelity-note {
     margin: 0 0 10px;
     padding: 7px 9px;
-    border-left: 2px solid var(--viz-blue);
+    border: 1px solid color-mix(in srgb, var(--viz-blue) 32%, var(--block-border));
+    border-radius: 8px;
     background: color-mix(in srgb, var(--viz-blue) 10%, transparent);
     color: var(--fg-secondary);
     font-size: 0.78em;
@@ -1710,7 +1763,7 @@ body.vscode-light .search-scope-btn.active {
 }
 
 .capture-fidelity-note.is-warning {
-    border-left-color: var(--orange);
+    border-color: color-mix(in srgb, var(--orange) 36%, var(--block-border));
     background: color-mix(in srgb, var(--orange) 10%, transparent);
 }
 
@@ -1724,7 +1777,7 @@ body.vscode-light .search-scope-btn.active {
     align-items: center;
     justify-content: center;
     min-height: 30px;
-    margin: 0 0 9px;
+    margin: 9px 0 0;
     padding: 8px 0;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
@@ -1748,7 +1801,7 @@ body.vscode-light .search-scope-btn.active {
 }
 
 .capture-page-range-single {
-    margin: 0 0 8px;
+    margin: 8px 0 0;
 }
 
 .capture-raw-page {
@@ -1775,6 +1828,13 @@ body.vscode-light .search-scope-btn.active {
 }
 
 .capture-item-card-head .block-size { margin-left: auto; }
+
+.capture-card-keys-toggle {
+    flex: 0 0 auto;
+    padding: 3px 8px;
+    font-size: 0.72em;
+    white-space: nowrap;
+}
 
 .capture-kv-list {
     display: grid;
@@ -1829,6 +1889,16 @@ body.vscode-light .search-scope-btn.active {
     scrollbar-width: thin;
 }
 
+.capture-kv-value.capture-technical-value {
+    font-family: var(--vscode-editor-font-family, 'Consolas', monospace);
+}
+
+.capture-kv-value.capture-natural-language,
+.tool-input-value.natural-language,
+.tool-input-block-text {
+    font-family: var(--vscode-font-family, system-ui, sans-serif);
+}
+
 .capture-raw-message {
     margin: 0 0 8px;
 }
@@ -1877,6 +1947,26 @@ body.vscode-light .search-scope-btn.active {
 
 .capture-raw-content-item { background: color-mix(in srgb, var(--bg-raised) 82%, var(--code-bg)); }
 .capture-preview-more { padding: 7px 9px; color: var(--fg-secondary); font-size: 0.78em; }
+
+.capture-preview-gap {
+    margin: 0 0 9px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--viz-blue) 34%, var(--block-border));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--viz-blue) 9%, var(--bg-raised));
+    color: var(--fg-secondary);
+}
+
+.capture-preview-gap-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 4px;
+}
+
+.capture-preview-gap-head strong { color: var(--fg-primary); }
+.capture-preview-gap-head .block-size { margin-left: auto; }
+.capture-preview-gap-copy { font-size: 0.78em; line-height: 1.5; }
 
 @media (max-width: 700px) {
     .capture-page-nav { flex-direction: column; gap: 7px; }
@@ -1946,6 +2036,10 @@ body.vscode-light .tool-input-key {
     overflow-wrap: anywhere;
 }
 
+.tool-input-value.natural-language {
+    font-family: var(--vscode-font-family, system-ui, sans-serif);
+}
+
 .tool-input-value.single {
     display: block;
 }
@@ -2003,7 +2097,7 @@ body.vscode-light .tool-input-key {
 .tool-input-block-text {
     min-width: 0;
     color: var(--fg-primary);
-    font-family: var(--vscode-editor-font-family, 'Consolas', monospace);
+    font-family: var(--vscode-font-family, system-ui, sans-serif);
     font-size: var(--vscode-font-size, 13px);
     line-height: 1.45;
     white-space: pre-wrap;
@@ -2130,6 +2224,22 @@ body.vscode-light .tool-input-key {
     line-height: 1;
 }
 
+.api-call-timeline-btn {
+    margin-left: 0;
+}
+
+/* API Capture rows can carry Turn-local/global identity plus timing badges.
+   Let that one header wrap in narrow editor columns so the Timeline return
+   command stays inside the card instead of being clipped by event overflow. */
+.api-turn-call-page > .event > .collapsible-header {
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.api-turn-call-page > .event > .collapsible-header > * {
+    max-width: 100%;
+}
+
 .api-turn-group {
     margin: 0 0 10px;
     border: 1px solid var(--border);
@@ -2188,19 +2298,53 @@ body.vscode-light .tool-input-key {
     padding: 0 10px;
 }
 
-.api-turn-calls > .event {
+.api-turn-call-page.page-hidden {
+    display: none;
+}
+
+.api-turn-call-page > .event {
     margin: 0;
     border-width: 0 0 1px;
     border-radius: 0;
 }
 
-.api-turn-calls > .event:last-child {
+.api-turn-call-page > .event:last-child {
     border-bottom: 0;
+}
+
+.api-turn-call-pagination {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+}
+
+.api-turn-call-range {
+    color: var(--fg-secondary);
+    font-size: 0.78em;
+}
+
+.api-turn-call-controls {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.api-turn-call-spacer {
+    min-width: 0;
 }
 
 @media (max-width: 680px) {
     .api-turn-summary { flex-wrap: wrap; }
     .api-turn-summary .event-timestamp { width: 100%; margin-left: 24px; }
+    .api-turn-call-pagination { grid-template-columns: 1fr; }
+    .api-turn-call-range { text-align: center; }
+    .api-turn-call-controls { flex-wrap: wrap; }
+    .api-turn-call-spacer { display: none; }
 }
 
 /* Tool result block */
@@ -2283,6 +2427,39 @@ body.vscode-light .tool-input-key {
 
 .tool-result-block.is-error .block-label {
     color: var(--error-accent);
+}
+
+/* Timeline surfaces stay neutral. Semantic colors belong to labels/badges;
+   they must not tint the large Tool/API/Result boxes. */
+#tab-timeline .thinking-block,
+#tab-timeline .tool-use-block,
+#tab-timeline .api-call-block,
+#tab-timeline .tool-result-block,
+#tab-timeline .tool-result-block.is-error {
+    background: var(--code-bg);
+    border-color: var(--block-border);
+}
+
+#tab-timeline .thinking-block > .collapsible-header,
+#tab-timeline .tool-use-block > .collapsible-header,
+#tab-timeline .api-call-block > .collapsible-header,
+#tab-timeline .tool-result-block > .collapsible-header {
+    background: var(--api-call-header);
+}
+
+.timeline-exact-target,
+.timeline-phase-target {
+    scroll-margin-top: 72px;
+    background-color: inherit;
+}
+
+.timeline-exact-target {
+    outline: 2px solid var(--button-active);
+    outline-offset: 2px;
+}
+
+.timeline-phase-target {
+    box-shadow: inset 0 0 0 1px var(--button-active);
 }
 
 /* Unknown block */
@@ -3538,7 +3715,7 @@ button.harness-card { cursor: pointer; }
 
 .harness-section-heading {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     gap: 12px;
     margin-bottom: 8px;
     border-bottom: 1px solid var(--border);
@@ -3552,18 +3729,28 @@ button.harness-card { cursor: pointer; }
 }
 
 .harness-inline-search {
-    flex: 0 1 224px;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
     min-width: 0;
     margin: 0 0 4px;
 }
 
 .harness-inline-search .search-input {
-    width: min(184px, 100%);
-    min-width: 128px;
+    box-sizing: border-box;
+    width: 148px;
+    min-width: 0;
+    height: 26px;
+    padding: 3px 8px;
 }
 
 .harness-inline-search .control-btn {
-    padding-inline: 10px;
+    box-sizing: border-box;
+    height: 26px;
+    min-height: 26px;
+    padding: 3px 8px;
+    line-height: 1;
+    white-space: nowrap;
 }
 
 @media (max-width: 760px) {
@@ -4854,8 +5041,9 @@ body.vscode-light .vg-scope .vg-seg { text-shadow: 0 1px 1px rgba(0, 0, 0, 0.24)
 .pb-icon { width: 15px; height: 15px; display: block; }
 .vg-scope .vg-rbtn { border: none; background: transparent; color: var(--vg-muted); cursor: pointer; font-size: 18px; }
 .vg-scope .vg-rbtn:hover { color: var(--fg-primary); }
-.vg-scope .vg-resetbtn { flex: 0 0 auto; border: 1px solid var(--vg-hair); border-radius: 6px; padding: 4px 8px; background: transparent; color: var(--vg-muted); font: inherit; font-size: 0.72rem; cursor: pointer; }
-.vg-scope .vg-resetbtn:hover, .vg-scope .vg-resetbtn:focus-visible { border-color: var(--vg-ctrl); color: var(--fg-primary); outline: none; }
+.vg-scope .vg-resetbtn { box-sizing: border-box; display: inline-flex; flex: 0 0 28px; align-items: center; justify-content: center; width: 28px; min-width: 28px; height: 28px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--vg-muted); cursor: pointer; }
+.vg-scope .vg-resetbtn:hover { background: color-mix(in srgb, var(--button-bg) 72%, var(--vg-muted)); color: var(--fg-primary); }
+.vg-scope .vg-resetbtn:focus-visible { color: var(--fg-primary); outline: 1px solid var(--vg-ctrl); outline-offset: 1px; }
 .vg-scope .vg-scrub { flex: 1; appearance: none; accent-color: var(--vg-ctrl); height: 5px; border-radius: 5px; cursor: pointer; min-width: 120px; background: linear-gradient(var(--vg-ctrl), var(--vg-ctrl)) no-repeat, color-mix(in srgb, var(--vg-muted) 26%, transparent); background-size: var(--vg-pct, 0%) 100%; }
 .vg-scope .vg-scrub::-webkit-slider-runnable-track { height: 5px; border: 0; border-radius: 5px; background: transparent; }
 .vg-scope .vg-scrub::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -4.5px; border-radius: 50%; background: var(--vg-ctrl); border: 2px solid var(--bg-card); }
@@ -4968,21 +5156,20 @@ body.vscode-light .vg-scope .vg-seg { text-shadow: 0 1px 1px rgba(0, 0, 0, 0.24)
 .vg-scope .vg-rgrid { position: relative; width: max-content; }
 .vg-scope .vg-rsvg { position: relative; z-index: 1; display: block; overflow: visible; }
 .vg-scope .vg-rempty { fill: color-mix(in srgb, var(--vg-muted) 10%, transparent); }
-.vg-scope .vg-rused { fill: color-mix(in srgb, var(--vg-tool-fill) 55%, transparent); cursor: pointer; }
-.vg-scope .vg-rfail { fill: color-mix(in srgb, var(--vg-fail) 55%, transparent); stroke: var(--vg-fail); stroke-width: 1.5px; cursor: pointer; }
-.vg-scope .vg-rgroup { fill: var(--vg-tool-fill); pointer-events: none; }
+.vg-scope .vg-rused { fill: var(--vg-tool-fill); cursor: pointer; }
+.vg-scope .vg-rfail { fill: var(--vg-fail); stroke: var(--vg-fail); stroke-width: 1.5px; cursor: pointer; }
 .vg-scope .vg-rcurrent { fill: transparent; stroke: var(--vg-ctrl); stroke-width: 1.5px; pointer-events: none; }
 
 /* Selected phase group in the rhythm: only the group under the playhead gets
-   a frame (one soft rounded box, a single movable element), and every used
-   cell inside it turns the deep tool yellow. Nothing is outlined by default. */
+   a frame (one soft rounded box, a single movable element). All revealed
+   history remains fully visible; nothing else is outlined by default. */
 .vg-scope .vg-rframe { position: absolute; top: 0; bottom: 2px; z-index: 3; border: 1.5px solid color-mix(in srgb, var(--vg-ctrl) 68%, transparent); border-radius: 4px; background: transparent; pointer-events: none; }
 body.vscode-light .vg-scope .vg-rframe { border-color: color-mix(in srgb, var(--vg-ctrl) 56%, transparent); }
 .vg-scope .vg-rframe[hidden] { display: none; }
 
 /* Everything past the playhead sits under this translucent veil: playback
    progress costs one style write instead of restyling thousands of cells. */
-.vg-scope .vg-rveil { position: absolute; top: 0; bottom: 0; right: 0; left: 0; z-index: 2; background: color-mix(in srgb, var(--bg-primary) 38%, transparent); pointer-events: none; }
+.vg-scope .vg-rveil { position: absolute; top: 0; bottom: 0; right: 0; left: 0; z-index: 2; background: color-mix(in srgb, var(--bg-primary) 70%, transparent); pointer-events: none; }
 
 /* Ranked transitions stay beside the rhythm instead of duplicating it with a network graph. */
 .vg-scope .vg-transitions { min-width: 0; padding-left: 17px; border-left: 1px solid var(--vg-hair); }
@@ -5203,7 +5390,8 @@ body.vscode-light .vg-scope .vg-rframe { border-color: color-mix(in srgb, var(--
 .cmp-variable-summary > span:first-child { margin-right: 2px; color: var(--vg-muted); font-weight: 700; }
 .cmp-variable-tag { padding: 2px 6px; border-radius: 9px; }
 .cmp-variable-tag.same { background: color-mix(in srgb, var(--green) 12%, transparent); color: var(--green); }
-.cmp-variable-tag.changed { background: color-mix(in srgb, var(--orange) 12%, transparent); color: var(--orange); }
+.cmp-variable-tag.changed { background: transparent; color: var(--orange); }
+.cmp-variable-tag.unknown { background: color-mix(in srgb, var(--vg-muted) 11%, transparent); color: var(--vg-muted); }
 .cmp-picker-popover { position: absolute; z-index: 90; top: calc(100% + 7px); right: 0; left: 0; padding: 12px; border: 1px solid var(--vg-hair); border-radius: 9px; background: var(--bg-raised); box-shadow: 0 18px 44px rgb(0 0 0 / 30%); }
 .cmp-picker-popover[hidden] { display: none; }
 .cmp-picker-search-row { display: grid; grid-template-columns: minmax(210px, 1fr) auto auto; gap: 7px; margin-bottom: 10px; }
@@ -5288,15 +5476,25 @@ body.vscode-light .vg-scope .vg-rframe { border-color: color-mix(in srgb, var(--
 .cmp-s-user .cmp-bubble { background: color-mix(in srgb, var(--vg-explore) 38%, var(--vg-thread)); border: 1px solid color-mix(in srgb, var(--vg-explore) 52%, var(--vg-hair)); }
 .cmp-s-reply .cmp-bubble { background: color-mix(in srgb, var(--vg-implement) 20%, var(--vg-thread)); border: 1px solid color-mix(in srgb, var(--vg-implement) 38%, var(--vg-hair)); }
 .cmp-s-think { font-size: 0.79rem; font-style: italic; color: var(--vg-muted); padding-top: 6px; padding-bottom: 6px; }
-.cmp-s-tool { display: flex; align-items: baseline; gap: 8px; font-family: var(--vscode-editor-font-family, monospace); font-size: 0.78rem; background: color-mix(in srgb, var(--vg-tool-fill) 15%, var(--vg-thread)); border: 1px solid color-mix(in srgb, var(--vg-tool-fill) 35%, var(--vg-hair)); border-radius: 8px; padding: 6px 10px; flex-wrap: wrap; }
+.cmp-s-tool { display: flex; align-items: baseline; gap: 8px; font-family: var(--vscode-editor-font-family, monospace); font-size: 0.78rem; background: var(--vg-thread); border: 1px solid var(--vg-hair); border-radius: 8px; padding: 6px 10px; flex-wrap: wrap; }
 .cmp-s-tool.vg-c-explore,
 .cmp-s-tool.vg-c-implement,
-.cmp-s-tool.vg-c-verify { background: color-mix(in srgb, var(--vg-tool-fill) 15%, var(--vg-thread)); border-color: color-mix(in srgb, var(--vg-tool-fill) 35%, var(--vg-hair)); }
-.cmp-s-tool.bad { border-color: color-mix(in srgb, var(--vg-fail) 35%, var(--vg-hair)); background: color-mix(in srgb, var(--vg-fail) 10%, var(--bg-raised)); }
+.cmp-s-tool.vg-c-verify { background: var(--vg-thread); border-color: var(--vg-hair); }
+.cmp-s-tool.bad { border-color: color-mix(in srgb, var(--vg-fail) 35%, var(--vg-hair)); background: var(--vg-thread); }
 .cmp-s-tool .cmp-tk { color: var(--vg-tool); font-weight: 700; flex: 0 0 auto; }
 .cmp-s-tool.bad .cmp-tk { color: var(--vg-fail); }
 .cmp-s-tool .cmp-targ { color: var(--fg-primary); opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
 .cmp-wait { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--vg-hair); text-align: center; color: var(--vg-muted); font-size: 0.76rem; opacity: 0.7; }
+
+/* Compare keeps phase/failure meaning in dots, labels, and borders. Large row
+   surfaces stay on the fixed neutral palette; no gold/brown fill. */
+#tab-compare .cmp-panel,
+#tab-compare .cmp-col { background: var(--bg-card); }
+#tab-compare .cmp-s-tool,
+#tab-compare .cmp-s-tool.vg-c-explore,
+#tab-compare .cmp-s-tool.vg-c-implement,
+#tab-compare .cmp-s-tool.vg-c-verify,
+#tab-compare .cmp-s-tool.bad { background: var(--vg-thread); }
 
 /* ══ Replay tab (chat-style playback) — scoped to #tab-replay ══════════════ */
 #tab-replay { --rp-user: var(--viz-blue); --rp-ctrl: var(--viz-control); --rp-think: var(--viz-purple); --rp-tool: var(--viz-yellow); --rp-tool-fill: var(--viz-yellow); --rp-good: var(--viz-green); --rp-bad: var(--viz-red); --rp-thread: #454b55; }
@@ -5477,7 +5675,7 @@ window.addEventListener('message', function (event) {
     <div class="timeline-controls">
         <input id="search-harness" class="search-input" type="text" placeholder="Search Memory..." />
         <button id="search-harness-clear" class="control-btn" style="display:none">Clear</button>
-        <button id="reset-harness-view" class="control-btn" title="Collapse the current section, clear search, restore Formatted previews, and return folder pagination to page one">Reset View</button>
+        <button id="reset-harness-view" class="control-btn reset-view-btn" type="button" title="Collapse the current section, clear search, restore Formatted previews, and return folder pagination to page one" aria-label="Reset view"><svg class="reset-view-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></button>
         <button id="refresh-harness" class="control-btn">Refresh</button>
     </div>
     <div class="harness-library-panels">
@@ -5771,7 +5969,6 @@ window.addEventListener('message', function (event) {
         '.event-assistant .message-text > .copy-target',
         '.prompt-assembly-text',
         '.vg-prompt-full',
-        '.capture-page-body',
         '.capture-kv-value',
         '.capture-raw-content',
         '.sp-prompt-block-content',

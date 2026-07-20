@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-18T23:56:48.504Z",
+  "generatedAt": "2026-07-19T20:08:08.660Z",
   "id": "tour",
   "durationSeconds": 55,
   "fps": 15,
@@ -12,22 +12,22 @@
       "theme": "light",
       "webm": {
         "path": "assets/demo/trajectory-visualizer-tour-light.webm",
-        "bytes": 2703026
+        "bytes": 2795591
       },
       "mp4": {
         "path": "assets/demo/trajectory-visualizer-tour-light.mp4",
-        "bytes": 4453523
+        "bytes": 4620645
       }
     },
     {
       "theme": "dark",
       "webm": {
         "path": "assets/demo/trajectory-visualizer-tour-dark.webm",
-        "bytes": 2710257
+        "bytes": 2716511
       },
       "mp4": {
         "path": "assets/demo/trajectory-visualizer-tour-dark.mp4",
-        "bytes": 4728744
+        "bytes": 4327293
       }
     }
   ]

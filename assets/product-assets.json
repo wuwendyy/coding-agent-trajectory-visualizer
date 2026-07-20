@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-19T00:23:18.929Z",
+  "generatedAt": "2026-07-19T20:04:34.383Z",
   "source": "Product screenshots",
   "command": "node scripts/capture-product-assets.js",
   "assets": [
@@ -107,7 +107,7 @@
       "state": "api-full",
       "theme": "light",
       "width": 2324,
-      "height": 1530,
+      "height": 1508,
       "selectors": [
         "[data-api-call-index=\"6\"]"
       ]
@@ -118,7 +118,7 @@
       "state": "api-full",
       "theme": "dark",
       "width": 2324,
-      "height": 1530,
+      "height": 1508,
       "selectors": [
         "[data-api-call-index=\"6\"]"
       ]
@@ -129,7 +129,7 @@
       "state": "api-raw",
       "theme": "light",
       "width": 2324,
-      "height": 1672,
+      "height": 1630,
       "selectors": [
         "[data-api-call-index=\"6\"]"
       ]
@@ -140,7 +140,7 @@
       "state": "api-raw",
       "theme": "dark",
       "width": 2324,
-      "height": 1672,
+      "height": 1630,
       "selectors": [
         "[data-api-call-index=\"6\"]"
       ]
@@ -151,7 +151,7 @@
       "state": "views-context",
       "theme": "light",
       "width": 2368,
-      "height": 2460,
+      "height": 2526,
       "selectors": [
         "#vg-root"
       ]
@@ -162,7 +162,7 @@
       "state": "views-context",
       "theme": "dark",
       "width": 2368,
-      "height": 2460,
+      "height": 2526,
       "selectors": [
         "#vg-root"
       ]
@@ -263,7 +263,7 @@
       "state": "harness-overview",
       "theme": "light",
       "width": 2368,
-      "height": 1242,
+      "height": 1210,
       "selectors": [
         "#tab-harness .harness-session-toolbar",
         "[data-harness-session-panel=\"overview\"].active"
@@ -275,7 +275,7 @@
       "state": "harness-overview",
       "theme": "dark",
       "width": 2368,
-      "height": 1242,
+      "height": 1210,
       "selectors": [
         "#tab-harness .harness-session-toolbar",
         "[data-harness-session-panel=\"overview\"].active"
@@ -287,7 +287,7 @@
       "state": "harness-subagents",
       "theme": "light",
       "width": 2368,
-      "height": 428,
+      "height": 396,
       "selectors": [
         "#tab-harness .harness-session-toolbar",
         "[data-harness-session-panel=\"subagents\"].active"
@@ -299,7 +299,7 @@
       "state": "harness-subagents",
       "theme": "dark",
       "width": 2368,
-      "height": 428,
+      "height": 396,
       "selectors": [
         "#tab-harness .harness-session-toolbar",
         "[data-harness-session-panel=\"subagents\"].active"
