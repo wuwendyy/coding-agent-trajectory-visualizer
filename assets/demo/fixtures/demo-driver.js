@@ -2,6 +2,7 @@
   'use strict';
 
   var params = new URLSearchParams(location.search);
+  var codexMode = params.get('provider') === 'codex';
   var pageKind = window.__trajectoryDemo && window.__trajectoryDemo.kind || 'trajectory';
   var activeRun = 0;
   var timers = [];
@@ -23,9 +24,48 @@
     '.trajectory-demo-cursor.is-clicking span{animation:trajectoryDemoClick .42s ease-out}',
     '@keyframes trajectoryDemoClick{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(2.5)}}',
     '.trajectory-demo-target{outline:2px solid color-mix(in srgb,var(--blue) 68%,transparent)!important;outline-offset:3px!important;transition:outline-color .2s}',
+    'html[data-demo-provider="codex"] .agent-source-logo{display:inline-block!important;flex:0 0 15px!important;width:15px!important;height:15px!important;background:currentColor!important;-webkit-mask:url("../../codex.svg") center/contain no-repeat!important;mask:url("../../codex.svg") center/contain no-repeat!important}',
+    'html[data-demo-provider="codex"] .agent-source-logo svg{display:none!important}',
     '@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trajectory-demo-cursor{display:none}}'
   ].join('');
   document.head.appendChild(style);
+
+  function applyProviderIdentity(root) {
+    if (!codexMode || !root) return;
+    var textNodes = [];
+    if (root.nodeType === Node.TEXT_NODE) textNodes.push(root);
+    if (root.nodeType === Node.ELEMENT_NODE || root.nodeType === Node.DOCUMENT_NODE) {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      var current;
+      while ((current = walker.nextNode())) textNodes.push(current);
+      var identityRoot = root.nodeType === Node.ELEMENT_NODE ? root : document.documentElement;
+      if (identityRoot.matches && identityRoot.matches('.agent-source-logo')) {
+        identityRoot.setAttribute('title', 'Codex');
+        identityRoot.setAttribute('aria-label', 'Codex');
+      }
+      identityRoot.querySelectorAll('.agent-source-logo').forEach(function (logo) {
+        logo.setAttribute('title', 'Codex');
+        logo.setAttribute('aria-label', 'Codex');
+      });
+    }
+    textNodes.forEach(function (node) {
+      var value = node.nodeValue || '';
+      var next = value
+        .replace(/Claude Code/g, 'Codex')
+        .replace(/claude-(?:sonnet|opus)-[a-z0-9.-]+/gi, 'gpt-5.3-codex');
+      if (next !== value) node.nodeValue = next;
+    });
+  }
+
+  if (codexMode) {
+    document.documentElement.setAttribute('data-demo-provider', 'codex');
+    applyProviderIdentity(document.documentElement);
+    new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        record.addedNodes.forEach(applyProviderIdentity);
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
 
   function sleep(ms, run) {
     return new Promise(function (resolve) {

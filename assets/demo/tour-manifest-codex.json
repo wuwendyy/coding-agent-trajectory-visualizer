@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-07-20T08:36:53.032Z",
+  "id": "tour",
+  "durationSeconds": 55,
+  "fps": 15,
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "outputs": [
+    {
+      "theme": "light",
+      "webm": {
+        "path": "assets/demo/trajectory-visualizer-tour-codex-light.webm",
+        "bytes": 2744953
+      },
+      "mp4": {
+        "path": "assets/demo/trajectory-visualizer-tour-codex-light.mp4",
+        "bytes": 4615329
+      }
+    },
+    {
+      "theme": "dark",
+      "webm": {
+        "path": "assets/demo/trajectory-visualizer-tour-codex-dark.webm",
+        "bytes": 2847303
+      },
+      "mp4": {
+        "path": "assets/demo/trajectory-visualizer-tour-codex-dark.mp4",
+        "bytes": 4863153
+      }
+    }
+  ]
+}
