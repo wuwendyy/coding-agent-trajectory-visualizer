@@ -77,8 +77,9 @@ The Phase map groups consecutive activity with fixed rules:
 ![Annotated compaction detail](images/guide/07-compaction.png)
 
 1. Select a recorded compaction to open its token reduction and source Turn.
-2. **Summary After Compaction** is the new summary carried into later context.
-3. **Exact Messages Kept After Compaction** are original messages preserved verbatim beside that summary. Each long value has its own full-screen reader.
+2. For Claude Code, **Summary After Compaction** is the readable replacement summary carried into later context when Claude records it.
+3. For Claude Code, **Exact Messages Kept After Compaction** are original messages preserved verbatim beside that summary.
+4. For Codex, **Replacement Context** shows the readable messages retained in `replacement_history`. Codex stores the generated compaction summary as encrypted content, so the extension labels its presence and size but cannot display summary text that is not present in the local log. Each long readable value has its own full-screen reader.
 
 This makes it possible to check what the agent retained, what it summarized, and whether important instructions survived compression.
 
